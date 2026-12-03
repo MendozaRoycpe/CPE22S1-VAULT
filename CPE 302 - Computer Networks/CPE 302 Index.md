@@ -16,6 +16,7 @@ tags: [course, cpe302]
 | Saturday | 1:30-4:30 PM | 5206 |
 
 ## Course Info
+- Introduction: [[CPE 302 Course Introduction]]
 - Instructor: Noel Jason Lusung
 - LMS link:
 - Discord forum: #cpe-302-computer-networks

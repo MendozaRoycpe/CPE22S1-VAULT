@@ -15,6 +15,7 @@ tags: [course, cpe015a]
 | Saturday | 4:30-7:30 PM | 5310A |
 
 ## Course Info
+- Introduction: [[CPE 015A Course Introduction]]
 - Instructor: Engr. Ji Han Gang
 - LMS link:
 - Discord forum: #cpe-015a-optimization-techniques

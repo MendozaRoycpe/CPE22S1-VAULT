@@ -15,6 +15,7 @@ tags: [course, cpe18a]
 | Wednesday | 7:30-10:30 AM | 3201 |
 
 ## Course Info
+- Introduction: [[CPE 18A Course Introduction]]
 - Instructor: Engr. Ji Han Gang
 - LMS link:
 - Discord forum: #cpe-18a-emerging-technologies
