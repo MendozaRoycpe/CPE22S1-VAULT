@@ -28,7 +28,7 @@ First Semester SY 2026-2027 &middot; Technological Institute of the Philippines<
   <tbody>
     <tr><td><a href="CPE%20013%20-%20Logic%20Circuits%20and%20Design"><b>CPE 013</b></a></td><td>Logic Circuits and Design</td><td>Tue, Thu</td><td>5424 (Tue), 5426 (Thu)</td><td>Lloyd Aldrin T. Pornobi</td><td><a href="CPE%20013%20-%20Logic%20Circuits%20and%20Design/CPE%20013%20Course%20Introduction.md">Read</a></td></tr>
     <tr><td><a href="CPE%2018A%20-%20Emerging%20Technologies%201%20in%20CPE"><b>CPE 18A</b></a></td><td>Emerging Technologies 1 in CPE</td><td>Wed</td><td>3201</td><td>-</td><td>-</td></tr>
-    <tr><td><a href="CPE%20021A%20-%20Computer%20Architecture%20and%20Organization"><b>CPE 021A</b></a></td><td>Computer Architecture and Organization</td><td>Fri</td><td>3201</td><td>-</td><td>-</td></tr>
+    <tr><td><a href="CPE%20021A%20-%20Computer%20Architecture%20and%20Organization"><b>CPE 021A</b></a></td><td>Computer Architecture and Organization</td><td>Fri</td><td>3201</td><td>Engr. Roman M. Richard</td><td>-</td></tr>
     <tr><td><a href="CPE%20011A%20-%20Database%20Management"><b>CPE 011A</b></a></td><td>Database Management</td><td>Wed, Sat</td><td>5218</td><td>-</td><td>-</td></tr>
     <tr><td><a href="CPE%20111%20-%20IoT%20and%20Applications"><b>CPE 111</b></a></td><td>IoT and Applications</td><td>Wed, Fri</td><td>5424 (Wed), 5426 (Fri)</td><td>-</td><td>-</td></tr>
     <tr><td><a href="CPE%20302%20-%20Computer%20Networks"><b>CPE 302</b></a></td><td>Computer Networks</td><td>Sat (two sessions)</td><td>5202, 5206</td><td>-</td><td>-</td></tr>

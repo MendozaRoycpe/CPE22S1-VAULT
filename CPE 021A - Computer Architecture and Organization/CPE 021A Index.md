@@ -4,7 +4,7 @@ code: CPE 021A
 course: Computer Architecture and Organization
 section: CPE21S1
 term: First Semester SY 2026-2027
-instructor:
+instructor: Engr. Roman M. Richard
 tags: [course, cpe021a]
 ---
 # CPE 021A - Computer Architecture and Organization
@@ -15,25 +15,48 @@ tags: [course, cpe021a]
 | Friday | 7:30-10:30 AM | 3201 |
 
 ## Course Info
-- Instructor:
+- Introduction: none yet (see Syllabus Details below)
+- Instructor: Engr. Roman M. Richard, Faculty Member, Computer Engineering Department
 - LMS link:
 - Discord forum: #cpe-021a-computer-architecture
 - Grading breakdown:
 
 ## Languages and Tools
-Assembly (confirm architecture with the professor: MIPS, ARM, or x86). Number systems and instruction formats.
+x86 (8086) assembly with TASM, DOSBox and DEBUG; Tinkercad and CircuitVerse for simulation. See [[2026-12-03 Laboratory Setup and DEBUG Guide]].
 
 ## Syllabus Topics
-Copy these from the official syllabus. Add rows as needed.
+Source: CPE 021 syllabus. Status is updated as classes happen.
 
-| Week | Topic | Status | Note |
+| Period | Topic | Status | Note |
 |---|---|---|---|
-| 1 | | Not started | |
-| 2 | | Not started | |
-| 3 | | Not started | |
-| 4 | | Not started | |
-| 5 | | Not started | |
-| 6 | | Not started | |
+| Prelim (Weeks 1-2) | Introduction; TIP Vision and Mission; Graduate Attributes; Program Objectives; Course Objectives; Course Policies | Not started | |
+| Prelim | Basic Concepts and Computer Evolution | In progress | [[2026-12-03 Architecture vs Organization and Function]], [[2026-12-03 Computer History and the IAS Computer]] |
+| Prelim | Performance Issues | Not started | |
+| Prelim | A Top-Level View of Computer Function and Interconnection | In progress | [[2026-12-03 Computer Structure and Examples]] |
+| Prelim | Cache Memory; Internal Memory; External Memory | Not started | |
+| Midterm (Weeks 3-4) | Input/Output; Operating System Support | Not started | |
+| Midterm | Number Systems; Computer Arithmetic; Digital Logic | Not started | Related: [[2026-12-02 Number Systems]] in CPE 013 |
+| Final (Weeks 5-6) | Instruction Sets: Characteristics and Functions; Addressing Modes and Formats | Not started | |
+| Final | Processor Structures and Function; RISC; Instruction-Level Parallelism and Superscalar Processors | Not started | |
+| Laboratory | TASM, DOSBox, DEBUG | In progress | [[2026-12-03 Laboratory Setup and DEBUG Guide]] |
+
+Placement of the lessons under each topic is my reading of the materials. Confirm with the instructor.
+
+## Syllabus Details
+- Credits: 4 units (3 lecture, 1 laboratory)
+- Classification: Required. Prerequisite: CPE 016 Introduction to HDL. Co-requisites: none
+- Description: evolution of computer architecture and factors affecting hardware and software design, focused on instruction set architecture and hardware architecture. Students present a case study on an architectural computer design
+- Course outcomes: (1) describe how computer technology evolved and its influence on architecture (SO a); (2) identify issues in instruction set design and memory design (SO a); (3) explain how computer design affects system performance and cost (SO e)
+- Textbook: Sharma, A. (2014). *Basic of Computer Organization and Architecture*. Centrum Press
+- Supplemental: Irvine (2019) *Assembly Language for x86 Processors*, 8th ed.; Warford (2017) *Computer Systems*, 5th ed.; Shiva (2014) *Computer Organization, Design, and Architecture*, 5th ed.; Clements (2014) *Computer Organization and Architecture: Themes and Variations*
+- Lesson reading also uses Stallings, *Computer Organization and Architecture* (Chapter 1 PDF is the 10th edition; the slides cite the 8th)
+
+> [!warning] Discrepancies to confirm
+> - The syllabus says "CPE 021"; your schedule says "CPE 021A"
+> - Contact hours read "9 hours lecture, 9 hours laboratory"; the credits (3 lecture, 1 laboratory) suggest 3 and 3. Your Friday class is one 3-hour block
+> - The syllabus lists Weeks 1-2, 3-4 and 5-6 as periods, although the CPE 013 syllabus uses Weeks 1-6, 7-12 and 13-18
+> - The syllabus has no grading information; ask the instructor
+> - Engr. Roman M. Richard is also named as CpE Program Chair in the CPE 013 syllabus; the CPE 013 syllabus writes "Dr." and this one "Engr."
 
 ## Assessments
 | Date | Type | Coverage | Score | Note |
