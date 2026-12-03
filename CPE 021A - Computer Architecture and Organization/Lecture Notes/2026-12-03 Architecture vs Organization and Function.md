@@ -59,7 +59,7 @@ CPU parts: control unit, ALU, registers, CPU interconnection. Control unit parts
 | William Stallings | Textbook edition cited: 8th (slides), 10th (Chapter 1 PDF) | Author of *Computer Organization and Architecture*, source of these lessons |
 | Intel | Not stated | x86 family shares one architecture |
 | IBM | Not stated | System/370 family shares one architecture |
-| Instructor: Engr. Roman M. Richard | To be confirmed | Course instructor per the syllabus |
+| Engr. Leah Belaya | To be confirmed | Class instructor for CPE 021A (the syllabus names Engr. Roman M. Richard) |
 
 ## Summary
 1. Architecture is what the programmer sees; organization is how it is built.

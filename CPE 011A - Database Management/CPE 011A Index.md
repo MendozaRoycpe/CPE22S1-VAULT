@@ -4,7 +4,7 @@ code: CPE 011A
 course: Database Management
 section: CPE21S1
 term: First Semester SY 2026-2027
-instructor:
+instructor: Engr. Robin Valenzuela
 tags: [course, cpe011a]
 ---
 # CPE 011A - Database Management
@@ -16,7 +16,7 @@ tags: [course, cpe011a]
 | Saturday | 7:30-10:30 AM | 5218 |
 
 ## Course Info
-- Instructor:
+- Instructor: Engr. Robin Valenzuela
 - LMS link:
 - Discord forum: #cpe-011a-database-management
 - Grading breakdown:

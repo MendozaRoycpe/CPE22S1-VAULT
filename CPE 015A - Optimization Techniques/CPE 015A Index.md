@@ -4,7 +4,7 @@ code: CPE 015A
 course: Optimization Techniques
 section: CPE21S1
 term: First Semester SY 2026-2027
-instructor:
+instructor: Engr. Ji Han Gang
 tags: [course, cpe015a]
 ---
 # CPE 015A - Optimization Techniques
@@ -15,7 +15,7 @@ tags: [course, cpe015a]
 | Saturday | 4:30-7:30 PM | 5310A |
 
 ## Course Info
-- Instructor:
+- Instructor: Engr. Ji Han Gang
 - LMS link:
 - Discord forum: #cpe-015a-optimization-techniques
 - Grading breakdown:

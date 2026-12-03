@@ -4,7 +4,7 @@ code: CPE 013
 course: Logic Circuits and Design
 section: CPE21S1
 term: First Semester SY 2026-2027
-instructor: Lloyd Aldrin T. Pornobi
+instructor: Engr. Lloyd Aldrin T. Pornobi
 tags: [course, cpe013]
 ---
 # CPE 013 - Logic Circuits and Design
