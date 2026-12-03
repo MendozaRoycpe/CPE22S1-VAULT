@@ -21,19 +21,49 @@ tags: [course, cpe18a]
 - Grading breakdown:
 
 ## Languages and Tools
-Python for quick prototypes. Cite every source you read.
+Python for data science and computer vision; IBM Watson Studio for machine learning models. Cite every source you read.
 
 ## Syllabus Topics
-Copy these from the official syllabus. Add rows as needed.
+Source: CPE 018 syllabus. Status is updated as classes happen.
 
-| Week | Topic | Status | Note |
+| Period | Topic | Status | Note |
 |---|---|---|---|
-| 1 | | Not started | |
-| 2 | | Not started | |
-| 3 | | Not started | |
-| 4 | | Not started | |
-| 5 | | Not started | |
-| 6 | | Not started | |
+| Prelim | Introduction: TIP Vision and Mission; Graduate Attributes; Program Educational Objectives and Student Outcomes; Course Objectives; Course Policies | Not started | |
+| Prelim | Introduction to Artificial Intelligence | Not started | |
+| Prelim | NLP and Computer Vision | Not started | |
+| Prelim | Machine Learning and Deep Learning | Not started | |
+| Prelim | Running AI Models using IBM Watson Studio | Not started | |
+| Prelim | AI Ethics | Not started | |
+| Prelim | Final Project Proposal | Not started | |
+| Prelim | Prelim Exam | Not started | |
+| Midterm | Introduction to Computer Vision | Not started | |
+| Midterm | Basic I/O Scripting (Images and Videos) | Not started | |
+| Midterm | Edge and Contour Detection | Not started | |
+| Midterm | Line and Circle Detection | Not started | |
+| Midterm | Face Detection | Not started | |
+| Midterm | Midterm Exam | Not started | |
+| Final | Feature Extraction and Description | Not started | |
+| Final | Feature Detection and Matching | Not started | |
+| Final | Detecting and Recognizing Objects | Not started | |
+| Final | Final Project Presentation | Not started | |
+| Final | Final Exam | Not started | |
+
+## Syllabus Details
+- Credits: 1 unit laboratory. Contact hours: 3 hours laboratory per week
+- Classification: Required. Prerequisite: 3rd year standing. Co-requisites: none
+- Description: fundamentals and practical techniques of data science and computer vision using Python. Starts with data cleaning, visualization, modeling and storytelling, then image and video I/O, edge and contour detection, geometric shape detection, face detection and recognition, and object detection. Ends with a guided final project that combines data science with computer vision pipelines
+- Course objective: design, implement and evaluate basic data science and computer vision solutions in Python; contributes to SDG 9 (Industry, Innovation, and Infrastructure)
+- Course outcomes: (1) develop a machine learning model in IBM Watson Studio, considering AI ethics; (2) develop computer vision pipelines for specified computer engineering scenarios; (3) evaluate data science and computer vision solutions for accuracy, robustness, computational efficiency and ethical implications, and justify improvements through a Final Project Defense
+- Textbook: Davies, E. R. (ed.) (2022). *Advanced Methods and Deep Learning in Computer Vision*. Elsevier
+- Supplemental: Kumar (2024) *Data Warehouse and Data Mining*; Chatterjee (ed.) (2024) *Machine Learning Applications: From Computer Vision to Robotics*; Narayan (2024) *Big Data Analytics*; Carter (2024) *Advances in Computer Vision and Information Technology*; Vora and Bhatia (2023) *Python Machine Learning Projects*; Levner (2026) *Modern Approaches to Stereo Vision*; Cisco Networking Academy (netacad.com)
+
+> [!warning] AI use policy
+> AI tools may be used in this course only with the instructor's prior approval, and any approved use must be fully disclosed in the submission.
+
+> [!warning] Discrepancies to confirm
+> - The syllabus says "CPE 018"; your schedule says "CPE 18A"
+> - The syllabus has no week numbers or grading information; ask the instructor
+> - It lists only 1 unit of laboratory (3 hours), while your Wednesday block is 3 hours
 
 ## Assessments
 | Date | Type | Coverage | Score | Note |
