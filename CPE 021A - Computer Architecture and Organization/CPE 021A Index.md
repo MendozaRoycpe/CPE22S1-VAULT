@@ -58,6 +58,12 @@ Placement of the lessons under each topic is my reading of the materials. Confir
 > - The syllabus has no grading information; ask the instructor
 > - Engr. Roman M. Richard is also named as CpE Program Chair in the CPE 013 syllabus; the CPE 013 syllabus writes "Dr." and this one "Engr."
 
+## Files
+- `Files/01_Introduction.ppt` (Stallings Chapter 1 slides)
+- `Files/CH01-COA10e_Stallings.pdf` (Chapter 1, 10th edition)
+- `Files/Laboratory Guide.pdf` (TASM and DOSBox setup)
+- `Files/COA_Overview of a Guide to DEBUG.pdf`
+
 ## Assessments
 | Date | Type | Coverage | Score | Note |
 |---|---|---|---|---|

@@ -19,25 +19,27 @@ First Semester SY 2026-2027 &middot; Technological Institute of the Philippines<
 
 <h2 id="courses">Courses</h2>
 
-<p>Each folder holds everything for one course. Open a folder from the table.</p>
+<p>Each folder holds everything for one course. Open a folder from the table, or go straight to its Index.</p>
 
 <table>
   <thead>
-    <tr><th>Course</th><th>Title</th><th>Days</th><th>Room</th><th>Instructor</th><th>Introduction</th></tr>
+    <tr><th>Course</th><th>Title</th><th>Days</th><th>Room</th><th>Instructor</th><th>Index</th><th>Introduction</th><th>Contents so far</th></tr>
   </thead>
   <tbody>
-    <tr><td><a href="CPE%20013%20-%20Logic%20Circuits%20and%20Design"><b>CPE 013</b></a></td><td>Logic Circuits and Design</td><td>Tue, Thu</td><td>5424 (Tue), 5426 (Thu)</td><td>Lloyd Aldrin T. Pornobi</td><td><a href="CPE%20013%20-%20Logic%20Circuits%20and%20Design/CPE%20013%20Course%20Introduction.md">Read</a></td></tr>
-    <tr><td><a href="CPE%2018A%20-%20Emerging%20Technologies%201%20in%20CPE"><b>CPE 18A</b></a></td><td>Emerging Technologies 1 in CPE</td><td>Wed</td><td>3201</td><td>-</td><td>-</td></tr>
-    <tr><td><a href="CPE%20021A%20-%20Computer%20Architecture%20and%20Organization"><b>CPE 021A</b></a></td><td>Computer Architecture and Organization</td><td>Fri</td><td>3201</td><td>Engr. Roman M. Richard</td><td>-</td></tr>
-    <tr><td><a href="CPE%20011A%20-%20Database%20Management"><b>CPE 011A</b></a></td><td>Database Management</td><td>Wed, Sat</td><td>5218</td><td>-</td><td>-</td></tr>
-    <tr><td><a href="CPE%20111%20-%20IoT%20and%20Applications"><b>CPE 111</b></a></td><td>IoT and Applications</td><td>Wed, Fri</td><td>5424 (Wed), 5426 (Fri)</td><td>-</td><td>-</td></tr>
-    <tr><td><a href="CPE%20302%20-%20Computer%20Networks"><b>CPE 302</b></a></td><td>Computer Networks</td><td>Sat (two sessions)</td><td>5202, 5206</td><td>-</td><td>-</td></tr>
-    <tr><td><a href="CPE%20015A%20-%20Optimization%20Techniques"><b>CPE 015A</b></a></td><td>Optimization Techniques</td><td>Sat</td><td>5310A</td><td>-</td><td>-</td></tr>
-    <tr><td><a href="MATH%20020%20-%20Numerical%20Methods"><b>MATH 020</b></a></td><td>Numerical Methods</td><td>Tue, Thu</td><td>5306</td><td>-</td><td>-</td></tr>
-    <tr><td><a href="GEC%20002%20-%20Reading%20in%20Philippine%20History"><b>GEC 002</b></a></td><td>Reading in Philippine History</td><td>Tue, Thu</td><td>5402</td><td>Dr. Ernesto Pamo, LPT</td><td><a href="GEC%20002%20-%20Reading%20in%20Philippine%20History/GEC%20002%20Course%20Introduction.md">Read</a></td></tr>
-    <tr><td><a href="PATHFIT%204%20-%20PathFit%204"><b>PATHFIT 4</b></a></td><td>PathFit 4</td><td>Fri</td><td>2F</td><td>-</td><td>-</td></tr>
+    <tr><td><a href="CPE%20013%20-%20Logic%20Circuits%20and%20Design"><b>CPE 013</b></a></td><td>Logic Circuits and Design</td><td>Tue, Thu</td><td>5424 (Tue), 5426 (Thu)</td><td>Lloyd Aldrin T. Pornobi</td><td><a href="CPE%20013%20-%20Logic%20Circuits%20and%20Design/CPE%20013%20Index.md">Index</a></td><td><a href="CPE%20013%20-%20Logic%20Circuits%20and%20Design/CPE%20013%20Course%20Introduction.md">Read</a></td><td>Syllabus, 3 lecture notes, 1 reviewer</td></tr>
+    <tr><td><a href="CPE%2018A%20-%20Emerging%20Technologies%201%20in%20CPE"><b>CPE 18A</b></a></td><td>Emerging Technologies 1 in CPE</td><td>Wed</td><td>3201</td><td>-</td><td>-</td><td>-</td><td>Empty</td></tr>
+    <tr><td><a href="CPE%20021A%20-%20Computer%20Architecture%20and%20Organization"><b>CPE 021A</b></a></td><td>Computer Architecture and Organization</td><td>Fri</td><td>3201</td><td>Engr. Roman M. Richard</td><td><a href="CPE%20021A%20-%20Computer%20Architecture%20and%20Organization/CPE%20021A%20Index.md">Index</a></td><td>-</td><td>Syllabus, 4 lecture notes, lab guide</td></tr>
+    <tr><td><a href="CPE%20011A%20-%20Database%20Management"><b>CPE 011A</b></a></td><td>Database Management</td><td>Wed, Sat</td><td>5218</td><td>-</td><td>-</td><td>-</td><td>Empty</td></tr>
+    <tr><td><a href="CPE%20111%20-%20IoT%20and%20Applications"><b>CPE 111</b></a></td><td>IoT and Applications</td><td>Wed, Fri</td><td>5424 (Wed), 5426 (Fri)</td><td>-</td><td>-</td><td>-</td><td>Empty</td></tr>
+    <tr><td><a href="CPE%20302%20-%20Computer%20Networks"><b>CPE 302</b></a></td><td>Computer Networks</td><td>Sat (two sessions)</td><td>5202, 5206</td><td>-</td><td>-</td><td>-</td><td>Empty</td></tr>
+    <tr><td><a href="CPE%20015A%20-%20Optimization%20Techniques"><b>CPE 015A</b></a></td><td>Optimization Techniques</td><td>Sat</td><td>5310A</td><td>-</td><td>-</td><td>-</td><td>Empty</td></tr>
+    <tr><td><a href="MATH%20020%20-%20Numerical%20Methods"><b>MATH 020</b></a></td><td>Numerical Methods</td><td>Tue, Thu</td><td>5306</td><td>-</td><td>-</td><td>-</td><td>Empty</td></tr>
+    <tr><td><a href="GEC%20002%20-%20Reading%20in%20Philippine%20History"><b>GEC 002</b></a></td><td>Reading in Philippine History</td><td>Tue, Thu</td><td>5402</td><td>Dr. Ernesto Pamo, LPT</td><td><a href="GEC%20002%20-%20Reading%20in%20Philippine%20History/GEC%20002%20Index.md">Index</a></td><td><a href="GEC%20002%20-%20Reading%20in%20Philippine%20History/GEC%20002%20Course%20Introduction.md">Read</a></td><td>Introduction only</td></tr>
+    <tr><td><a href="PATHFIT%204%20-%20PathFit%204"><b>PATHFIT 4</b></a></td><td>PathFit 4</td><td>Fri</td><td>2F</td><td>-</td><td>-</td><td>-</td><td>Empty</td></tr>
   </tbody>
 </table>
+
+<p><sub>Contents column is a snapshot as of December 3, 2026. Check each course folder for the latest.</sub></p>
 
 <h2 id="inside-each-course">Inside Each Course</h2>
 
@@ -46,13 +48,14 @@ First Semester SY 2026-2027 &middot; Technological Institute of the Philippines<
     <tr><th>Item</th><th>Contents</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>&lt;CODE&gt; Index.md</code></td><td>Class schedule, course info, syllabus topics, assessments, and note formats</td></tr>
-    <tr><td><code>&lt;CODE&gt; Course Introduction.md</code></td><td>Instructor, grading, and course rules (CPE 013 and GEC 002 so far)</td></tr>
+    <tr><td><code>&lt;CODE&gt; Index.md</code></td><td>Class schedule, course info, syllabus topics and details, assessments, and note formats</td></tr>
+    <tr><td><code>&lt;CODE&gt; Course Introduction.md</code></td><td>Instructor, grading, and course rules (CPE 013 and GEC 002 so far). Other courses keep this information in their Index until an introduction is written</td></tr>
     <tr><td><code>Lecture Notes/</code></td><td>One note per class, named <code>YYYY-MM-DD Topic</code></td></tr>
     <tr><td><code>Reviewers/</code></td><td>Reviewers for quizzes and exams</td></tr>
     <tr><td><code>Assignments/</code></td><td>Activities, hands-on work, and assignments</td></tr>
     <tr><td><code>Quizzes and Exams/</code></td><td>Quiz and exam records and prep</td></tr>
     <tr><td><code>Files/</code></td><td>Handouts, slides, and other files</td></tr>
+    <tr><td><code>LABORATORIES/</code></td><td>Laboratory activities (CPE 013 so far)</td></tr>
   </tbody>
 </table>
 
@@ -72,7 +75,7 @@ First Semester SY 2026-2027 &middot; Technological Institute of the Philippines<
 
 <ol>
   <li>Build a reviewer in <code>Reviewers</code> from your lecture notes.</li>
-  <li>Export a PDF copy: File menu &gt; <b>Export to PDF</b> in Obsidian.</li>
+  <li>Export a PDF or Word copy of the reviewer and keep it in <code>Reviewers</code>. In Obsidian: File menu &gt; <b>Export to PDF</b>.</li>
 </ol>
 
 </details>
@@ -123,6 +126,7 @@ First Semester SY 2026-2027 &middot; Technological Institute of the Philippines<
 <h2 id="git-routine">Git Routine</h2>
 
 <ol>
+  <li>Changes made by Claude arrive as a branch. Merge its pull request on GitHub, then run <code>git pull</code> in your vault.</li>
   <li>Run <code>git pull</code> before every push, and before you start editing.</li>
   <li>Stage and commit: <code>git add .</code> then <code>git commit -m "Describe the change"</code></li>
   <li>Push: <code>git push</code></li>
