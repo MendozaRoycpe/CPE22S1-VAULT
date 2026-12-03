@@ -15,7 +15,7 @@ tags: [course, cpe021a]
 | Friday | 7:30-10:30 AM | 3201 |
 
 ## Course Info
-- Introduction: none yet (see Syllabus Details below)
+- Introduction: [[CPE 021A Course Introduction]]
 - Instructor: Engr. Leah Belaya
 - LMS link:
 - Discord forum: #cpe-021a-computer-architecture

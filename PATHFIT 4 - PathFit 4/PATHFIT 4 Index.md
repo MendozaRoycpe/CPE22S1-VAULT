@@ -15,6 +15,7 @@ tags: [course, pathfit4]
 | Friday | 1:30-3:30 PM | 2F |
 
 ## Course Info
+- Introduction: [[PATHFIT 4 Course Introduction]]
 - Instructor:
 - LMS link:
 - Discord forum: #pathfit-4

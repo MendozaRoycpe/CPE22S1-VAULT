@@ -16,6 +16,7 @@ tags: [course, math020]
 | Thursday | 10:30 AM-12:00 PM | 5306 |
 
 ## Course Info
+- Introduction: [[MATH 020 Course Introduction]]
 - Instructor: Jose Grayson Atun
 - LMS link:
 - Discord forum: #math-020-numerical-methods

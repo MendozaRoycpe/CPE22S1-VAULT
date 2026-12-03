@@ -16,6 +16,7 @@ tags: [course, cpe011a]
 | Saturday | 7:30-10:30 AM | 5218 |
 
 ## Course Info
+- Introduction: [[CPE 011A Course Introduction]]
 - Instructor: Engr. Robin Valenzuela
 - LMS link:
 - Discord forum: #cpe-011a-database-management

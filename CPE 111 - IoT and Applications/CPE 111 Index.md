@@ -16,6 +16,7 @@ tags: [course, cpe111]
 | Friday | 10:30 AM-12:30 PM | 5426 |
 
 ## Course Info
+- Introduction: [[CPE 111 Course Introduction]]
 - Instructor: Engr. Lloyd Aldrin Pornobi
 - LMS link:
 - Discord forum: #cpe-111-iot-and-applications
