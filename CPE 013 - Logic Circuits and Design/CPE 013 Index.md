@@ -65,6 +65,12 @@ The number system lessons are filed under Introduction to Digital System. Confir
 > - The Number System Conversion slides are titled "CPE 004 Logic Circuits and Switching Theory", not CPE 013
 > - The syllabus has no grading information; grading is in [[CPE 013 Course Introduction]]
 
+## Files and Laboratory
+- Slides: `Lecture Notes/Number System Conversion.pdf`, `Lecture Notes/Arithmetic Operations.pdf`
+- Conversion work: `Files/MENDOZA_CONVERSION.pdf`
+- Reviewer: `Reviewers/CPE 013 Reviewer - Number Systems.docx`
+- Laboratory: `LABORATORIES/LAB 1` (gate screenshots)
+
 ## Assessments
 | Date | Type | Coverage | Score | Note |
 |---|---|---|---|---|
