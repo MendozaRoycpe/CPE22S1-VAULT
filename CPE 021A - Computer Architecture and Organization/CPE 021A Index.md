@@ -4,7 +4,7 @@ code: CPE 021A
 course: Computer Architecture and Organization
 section: CPE21S1
 term: First Semester SY 2026-2027
-instructor: Engr. Roman M. Richard
+instructor: Engr. Leah Belaya
 tags: [course, cpe021a]
 ---
 # CPE 021A - Computer Architecture and Organization
@@ -16,7 +16,7 @@ tags: [course, cpe021a]
 
 ## Course Info
 - Introduction: none yet (see Syllabus Details below)
-- Instructor: Engr. Roman M. Richard, Faculty Member, Computer Engineering Department
+- Instructor: Engr. Leah Belaya
 - LMS link:
 - Discord forum: #cpe-021a-computer-architecture
 - Grading breakdown:
@@ -25,7 +25,7 @@ tags: [course, cpe021a]
 x86 (8086) assembly with TASM, DOSBox and DEBUG; Tinkercad and CircuitVerse for simulation. See [[2026-12-03 Laboratory Setup and DEBUG Guide]].
 
 ## Syllabus Topics
-Source: CPE 021 syllabus. Status is updated as classes happen.
+Source: CPE 021 syllabus (the syllabus lists Engr. Roman M. Richard as instructor; the class instructor is Engr. Leah Belaya). Status is updated as classes happen.
 
 | Period | Topic | Status | Note |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Placement of the lessons under each topic is my reading of the materials. Confir
 > - Contact hours read "9 hours lecture, 9 hours laboratory"; the credits (3 lecture, 1 laboratory) suggest 3 and 3. Your Friday class is one 3-hour block
 > - The syllabus lists Weeks 1-2, 3-4 and 5-6 as periods, although the CPE 013 syllabus uses Weeks 1-6, 7-12 and 13-18
 > - The syllabus has no grading information; ask the instructor
-> - Engr. Roman M. Richard is also named as CpE Program Chair in the CPE 013 syllabus; the CPE 013 syllabus writes "Dr." and this one "Engr."
+> - The syllabus names Engr. Roman M. Richard as instructor, but the instructor for CPE22S1 is Engr. Leah Belaya. Roman M. Richard is also named as CpE Program Chair in the CPE 013 syllabus
 
 ## Files
 - `Files/01_Introduction.ppt` (Stallings Chapter 1 slides)

@@ -4,7 +4,7 @@ code: MATH 020
 course: Numerical Methods
 section: CPE21S1
 term: First Semester SY 2026-2027
-instructor:
+instructor: Jose Grayson Atun
 tags: [course, math020]
 ---
 # MATH 020 - Numerical Methods
@@ -16,7 +16,7 @@ tags: [course, math020]
 | Thursday | 10:30 AM-12:00 PM | 5306 |
 
 ## Course Info
-- Instructor:
+- Instructor: Jose Grayson Atun
 - LMS link:
 - Discord forum: #math-020-numerical-methods
 - Grading breakdown:

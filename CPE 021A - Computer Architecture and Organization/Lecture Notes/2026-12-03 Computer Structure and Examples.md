@@ -71,7 +71,7 @@ Course: [[CPE 021A Index]] | Previous: [[2026-12-03 Architecture vs Organization
 |---|---|---|
 | Intel | Not stated | Xeon quad-core processors, 3420 chipset |
 | IBM | Not stated | zEnterprise EC12 mainframe processor chip, 2.75 billion transistors |
-| Instructor: Engr. Roman M. Richard | To be confirmed | Course instructor |
+| Engr. Leah Belaya | To be confirmed | Class instructor for CPE 021A |
 
 ## Summary
 1. A processor chip holds one or more cores; each core has instruction logic, ALU, load/store logic and L1/L2 cache.
