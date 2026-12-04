@@ -419,6 +419,12 @@
     }
 
     .course-actions { display: flex; flex: 0 0 auto; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .course-card { flex-wrap: wrap; align-items: flex-start; }
+    .course-info { flex: 1 1 180px; }
+    .course-info strong { white-space: normal; }
+    .course-meta { flex-wrap: wrap; row-gap: 2px; }
+    .course-folder-label { white-space: normal; }
+    .course-actions { flex: 1 1 100%; justify-content: flex-start; }
     .small-link {
       display: inline-flex;
       align-items: center;
@@ -1082,16 +1088,16 @@
     const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
 
     const courses = [
-      { code: 'CPE 011A', title: 'Database Management', folder: 'CPE 011A - Database Management' },
-      { code: 'CPE 013', title: 'Logic Circuits and Design', folder: 'CPE 013 - Logic Circuits and Design' },
-      { code: 'CPE 015A', title: 'Optimization Techniques', folder: 'CPE 015A - Optimization Techniques' },
-      { code: 'CPE 021A', title: 'Computer Architecture and Organization', folder: 'CPE 021A - Computer Architecture and Organization' },
-      { code: 'CPE 111', title: 'IoT and Applications', folder: 'CPE 111 - IoT and Applications' },
-      { code: 'CPE 18A', title: 'Emerging Technologies 1 in CPE', folder: 'CPE 18A - Emerging Technologies 1 in CPE' },
-      { code: 'CPE 302', title: 'Computer Networks', folder: 'CPE 302 - Computer Networks' },
-      { code: 'GEC 002', title: 'Reading in Philippine History', folder: 'GEC 002 - Reading in Philippine History' },
-      { code: 'MATH 020', title: 'Numerical Methods', folder: 'MATH 020 - Numerical Methods' },
-      { code: 'PATHFIT 4', title: 'PathFit 4', folder: 'PATHFIT 4 - PathFit 4' }
+      { code: 'CPE 011A', title: 'Database Management', who: 'Engr. Robin Valenzuela', when: 'Wed, Sat · 5218', folder: 'CPE 011A - Database Management' },
+      { code: 'CPE 013', title: 'Logic Circuits and Design', who: 'Engr. Lloyd Aldrin T. Pornobi', when: 'Tue, Thu · 5424, 5426', folder: 'CPE 013 - Logic Circuits and Design' },
+      { code: 'CPE 015A', title: 'Optimization Techniques', who: 'Engr. Ji Han Gang', when: 'Sat · 5310A', folder: 'CPE 015A - Optimization Techniques' },
+      { code: 'CPE 021A', title: 'Computer Architecture and Organization', who: 'Engr. Leah Belaya', when: 'Fri · 3201', folder: 'CPE 021A - Computer Architecture and Organization' },
+      { code: 'CPE 111', title: 'IoT and Applications', who: 'Engr. Lloyd Aldrin Pornobi', when: 'Wed, Fri · 5424, 5426', folder: 'CPE 111 - IoT and Applications' },
+      { code: 'CPE 18A', title: 'Emerging Technologies 1 in CPE', who: 'Engr. Ji Han Gang', when: 'Wed · 3201', folder: 'CPE 18A - Emerging Technologies 1 in CPE' },
+      { code: 'CPE 302', title: 'Computer Networks', who: 'Noel Jason Lusung', when: 'Sat · 5202, 5206', folder: 'CPE 302 - Computer Networks' },
+      { code: 'GEC 002', title: 'Reading in Philippine History', who: 'Dr. Ernesto Pamo, LPT', when: 'Tue, Thu · 5402', folder: 'GEC 002 - Reading in Philippine History' },
+      { code: 'MATH 020', title: 'Numerical Methods', who: 'Jose Grayson Atun', when: 'Tue, Thu · 5306', folder: 'MATH 020 - Numerical Methods' },
+      { code: 'PATHFIT 4', title: 'PathFit 4', who: 'Instructor not yet provided', when: 'Fri · 2F', folder: 'PATHFIT 4 - PathFit 4' }
     ];
 
     const encPath = path => path.split('/').map(encodeURIComponent).join('/');
@@ -1205,7 +1211,10 @@
         const folderLabel = document.createElement('span');
         folderLabel.className = 'course-folder-label';
         folderLabel.textContent = course.folder;
-        meta.append(folderLabel);
+        const whoLabel = document.createElement('span');
+        whoLabel.className = 'course-folder-label';
+        whoLabel.textContent = `${course.who} · ${course.when}`;
+        meta.append(whoLabel, folderLabel);
 
         if (repositoryFiles.length) {
           const countBadge = document.createElement('span');
@@ -1248,7 +1257,16 @@
         folderLink.rel = 'noopener noreferrer';
         folderLink.setAttribute('aria-label', `Open ${course.code} folder on GitHub`);
 
-        actions.append(filterBtn, indexLink, folderLink);
+        const introFile = courseFiles.find(f => /course introduction\.md$/i.test(f.path));
+        const introLink = document.createElement('a');
+        introLink.className = 'small-link';
+        introLink.href = blobUrl(introFile ? introFile.path : `${course.folder}/${course.code} Course Introduction.md`);
+        introLink.textContent = 'Intro ↗';
+        introLink.target = '_blank';
+        introLink.rel = 'noopener noreferrer';
+        introLink.setAttribute('aria-label', `Open ${course.code} introduction on GitHub`);
+
+        actions.append(filterBtn, indexLink, introLink, folderLink);
         card.append(badge, info, actions);
         courseGrid.append(card);
       });
