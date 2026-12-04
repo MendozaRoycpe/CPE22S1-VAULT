@@ -6,6 +6,11 @@
   <meta name="theme-color" content="#111a2b">
   <meta name="description" content="Interactive dashboard for browsing the CPE22S1 academic vault on GitHub.">
   <title>Academic Vault Dashboard · CPE22S1</title>
+  <meta property="og:title" content="Academic Vault · CPE22S1">
+  <meta property="og:description" content="Course folders, class schedule, and a searchable file directory for section CPE21S1, First Semester SY 2026-2027.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23536dfe'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3EV%3C/text%3E%3C/svg%3E">
   <script>
     (function () {
       try {
@@ -83,6 +88,7 @@
     button, input, select { font: inherit; }
     button { cursor: pointer; }
     svg { display: block; flex-shrink: 0; }
+    [hidden] { display: none !important; }
 
     :focus-visible {
       outline: 2px solid var(--blue);
@@ -829,9 +835,44 @@
         transition-duration: 0.01ms !important;
       }
     }
+  
+    /* Skip link, schedule, and recent updates */
+    .skip-link { position: absolute; left: 12px; top: -48px; z-index: 100; padding: 8px 14px; border-radius: 8px; background: var(--blue-strong); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; transition: top 0.15s ease; }
+    .skip-link:focus { top: 10px; }
+    .schedule-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px; }
+    .today-list { display: grid; gap: 8px; }
+    .today-item { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+    .today-item.is-now { border-color: var(--green); background: var(--green-soft); }
+    .today-item.is-next { border-color: var(--blue); background: var(--blue-soft); }
+    .today-item.is-done { opacity: 0.55; }
+    .today-time { min-width: 86px; font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .today-title strong { display: block; font-size: 13px; }
+    .today-title span { font-size: 11px; color: var(--muted); }
+    .today-tag { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; background: var(--paper); border: 1px solid var(--line); color: var(--muted); }
+    .is-now .today-tag { background: var(--green); border-color: var(--green); color: #fff; }
+    .is-next .today-tag { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .week-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .week-day { min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+    .week-day.is-today { border-color: var(--blue); background: var(--blue-soft); }
+    .week-day h4 { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .week-slot { margin-bottom: 6px; padding: 6px 7px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); font-size: 11px; line-height: 1.35; }
+    .week-slot b { display: block; font-size: 11px; }
+    .week-slot span { color: var(--muted); }
+    .recent-list { display: grid; gap: 0; padding: 4px 0; }
+    .recent-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+    .recent-row:last-child { border-bottom: 0; }
+    .recent-row:hover { background: var(--card-hover); }
+    .recent-code { padding: 3px 8px; border-radius: 7px; background: var(--blue-soft); color: var(--blue); font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .recent-name { min-width: 0; overflow: hidden; font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+    .recent-when { color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .noscript-note { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--amber-border); border-radius: 10px; background: var(--amber-soft); font-size: 13px; }
+    @media (max-width: 900px) { .schedule-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .week-grid { grid-template-columns: 1fr; } }
+    @media print { .sidebar, .topbar, .backdrop, .file-controls, .modal-backdrop { display: none !important; } .main { margin: 0 !important; } }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#courses">Skip to courses</a>
   <div class="app">
     <div class="backdrop" id="backdrop" aria-hidden="true"></div>
 
@@ -853,6 +894,10 @@
         <a href="#courses" data-section="courses">
           <svg class="nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
           All courses
+        </a>
+        <a href="#schedule" data-section="schedule">
+          <svg class="nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Class schedule
         </a>
         <a href="#file-directory" data-section="file-directory">
           <svg class="nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
@@ -903,6 +948,7 @@
       </header>
 
       <div class="content">
+        <noscript><p class="noscript-note">This dashboard needs JavaScript. Browse the course folders directly on <a href="https://github.com/MendozaRoycpe/CPE22S1-VAULT">GitHub</a>.</p></noscript>
         <section class="welcome" aria-labelledby="page-title">
           <div>
             <div class="eyebrow">Personal knowledge base</div>
@@ -911,7 +957,7 @@
           </div>
           <div class="pill" id="syncPill" role="status">
             <span class="dot" aria-hidden="true"></span>
-            <span id="syncText">Connecting to GitHub…</span>
+            <span id="syncText">Connecting…</span>
           </div>
         </section>
 
@@ -968,6 +1014,37 @@
           <div class="course-grid" id="courseGrid"></div>
         </section>
 
+        <section id="schedule" aria-labelledby="schedule-title">
+          <div class="section-head">
+            <div>
+              <h2 id="schedule-title">Class schedule</h2>
+              <p>Today's classes and the weekly timetable. Times are Philippine time. Verify rooms against the official schedule.</p>
+            </div>
+          </div>
+          <div class="schedule-grid">
+            <div class="panel">
+              <h3 id="todayTitle">Today</h3>
+              <p class="panel-desc" id="todayDate"></p>
+              <div class="today-list" id="todayList" aria-live="polite"></div>
+            </div>
+            <div class="panel">
+              <h3>Weekly timetable</h3>
+              <p class="panel-desc">Monday has no classes.</p>
+              <div class="week-grid" id="weekGrid"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="recent" aria-labelledby="recent-title" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="recent-title">Recently updated</h2>
+              <p>The latest files changed in the vault. Opens the file on GitHub.</p>
+            </div>
+          </div>
+          <div class="panel recent-list" id="recentList"></div>
+        </section>
+
         <section class="panel file-panel" id="file-directory" aria-labelledby="files-title">
           <div class="file-panel-head">
             <div class="section-head">
@@ -1001,7 +1078,7 @@
           </div>
 
           <div class="file-status" id="fileStatus" role="status" aria-live="polite">
-            <span>Loading latest file list from GitHub…</span>
+            <span>Loading file list…</span>
           </div>
           <div class="file-list" id="fileList" aria-live="polite"></div>
           <div class="file-error" id="fileError" hidden>
@@ -1052,7 +1129,7 @@
 
         <footer>
           <span>Academic Vault · First Semester, SY 2026–2027</span>
-          <span>Live directory is read from the public GitHub repository.</span>
+          <span>File list is rebuilt from the GitHub repository on every update.</span>
         </footer>
       </div>
     </main>
@@ -1084,8 +1161,6 @@
     const REPO = 'CPE22S1-VAULT';
     const BRANCH = 'main';
     const REPO_URL = `https://github.com/${OWNER}/${REPO}`;
-    const CACHE_KEY = `vault-tree:${OWNER}/${REPO}:${BRANCH}`;
-    const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
 
     const courses = [
       { code: 'CPE 011A', title: 'Database Management', who: 'Engr. Robin Valenzuela', when: 'Wed, Sat · 5218', folder: 'CPE 011A - Database Management' },
@@ -1219,7 +1294,8 @@
         if (repositoryFiles.length) {
           const countBadge = document.createElement('span');
           countBadge.className = 'course-badge';
-          countBadge.textContent = `${courseFiles.length} ${courseFiles.length === 1 ? 'file' : 'files'}`;
+          const noteCount = courseFiles.filter(f => f.ext === 'md' && f.path.includes('/Lecture Notes/')).length;
+          countBadge.textContent = `${courseFiles.length} ${courseFiles.length === 1 ? 'file' : 'files'}` + (noteCount ? ` · ${noteCount} ${noteCount === 1 ? 'note' : 'notes'}` : '');
           meta.append(countBadge);
         }
 
@@ -1387,6 +1463,7 @@
             path: entry.path,
             size: entry.size || 0,
             ext,
+            date: entry.date ? new Date(entry.date) : null,
             category: classifyFile(ext)
           };
         })
@@ -1415,67 +1492,188 @@
 
       renderCourses();
       renderFiles();
+      renderRecent();
     }
 
+    const MANIFEST_URL = 'vault-manifest.json';
+
+    async function loadFromManifest() {
+      const response = await fetch(MANIFEST_URL, { cache: 'no-cache' });
+      if (!response.ok) throw new Error(`Site manifest returned status ${response.status}.`);
+      const data = await response.json();
+      if (!Array.isArray(data.tree) || !data.tree.length) throw new Error('Site manifest is empty.');
+      const when = data.generated ? new Date(data.generated).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Manila' }) : '';
+      return { tree: data.tree, label: when ? `Synced with site build · ${when}` : 'Synced with site build' };
+    }
+
+    async function loadFromApi() {
+      const response = await fetch(
+        `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`,
+        { headers: { Accept: 'application/vnd.github+json' } }
+      );
+      if (response.status === 403) {
+        throw new Error('GitHub API rate limit reached. Try again later or browse directly on GitHub.');
+      }
+      if (!response.ok) throw new Error(`GitHub API returned status ${response.status}.`);
+      const data = await response.json();
+      if (data.truncated) throw new Error('Repository tree response was truncated by GitHub.');
+      const tree = (data.tree || []).filter(e => e.type === 'blob' && !e.path.split('/').some(part => part.startsWith('.')));
+      return { tree, label: 'Live from GitHub' };
+    }
+
+    // Normal load uses the manifest built at deploy time (no API rate limit).
+    // Refresh asks the live GitHub API first, then falls back to the manifest.
     async function loadFiles(forceRefresh = false) {
       fileError.hidden = true;
-      fileStatus.textContent = 'Loading latest file list from GitHub…';
-
-      if (!forceRefresh) {
-        try {
-          const cachedRaw = sessionStorage.getItem(CACHE_KEY);
-          if (cachedRaw) {
-            const cached = JSON.parse(cachedRaw);
-            if (Date.now() - cached.ts < CACHE_TTL_MS && Array.isArray(cached.tree)) {
-              populateFromTree(cached.tree, 'Connected · Cached');
-              return;
-            }
-          }
-        } catch (e) {}
-      }
-
+      fileStatus.textContent = 'Loading file list…';
       syncPill.classList.remove('is-warn');
-      syncText.textContent = 'Syncing with GitHub…';
+      syncText.textContent = 'Loading…';
 
-      try {
-        const response = await fetch(
-          `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`,
-          { headers: { Accept: 'application/vnd.github+json' } }
-        );
-
-        if (response.status === 403) {
-          throw new Error('GitHub API rate limit reached. Try again later or browse directly on GitHub.');
-        }
-        if (!response.ok) {
-          throw new Error(`GitHub API returned status ${response.status}.`);
-        }
-
-        const data = await response.json();
-        if (data.truncated) {
-          throw new Error('Repository tree response was truncated by GitHub.');
-        }
-
+      const sources = forceRefresh ? [loadFromApi, loadFromManifest] : [loadFromManifest, loadFromApi];
+      let lastError = null;
+      for (const source of sources) {
         try {
-          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), tree: data.tree || [] }));
-        } catch (e) {}
-
-        populateFromTree(data.tree || [], 'Connected to GitHub');
-      } catch (error) {
-        syncPill.classList.add('is-warn');
-        syncText.textContent = 'GitHub API unavailable';
-        fileStatus.textContent = 'Could not load the repository file list.';
-        fileTotal.textContent = '—';
-        noteTotal.textContent = '—';
-        vaultSize.textContent = '—';
-        fileErrorMsg.textContent = error.message || 'Unable to load the live file list.';
-        fileError.hidden = false;
-
-        const fallback = document.createElement('div');
-        fallback.className = 'file-empty';
-        fallback.textContent = 'Use the GitHub repository link to browse files and folders.';
-        fileList.replaceChildren(fallback);
+          const result = await source();
+          populateFromTree(result.tree, result.label);
+          return;
+        } catch (error) {
+          lastError = error;
+        }
       }
+
+      syncPill.classList.add('is-warn');
+      syncText.textContent = 'File list unavailable';
+      fileStatus.textContent = 'Could not load the repository file list.';
+      fileTotal.textContent = '—';
+      noteTotal.textContent = '—';
+      vaultSize.textContent = '—';
+      fileErrorMsg.textContent = (lastError && lastError.message) || 'Unable to load the file list.';
+      fileError.hidden = false;
+
+      const fallback = document.createElement('div');
+      fallback.className = 'file-empty';
+      fallback.textContent = 'Use the GitHub repository link to browse files and folders.';
+      fileList.replaceChildren(fallback);
     }
+
+    // Recently updated files
+    function renderRecent() {
+      const section = document.getElementById('recent');
+      const list = document.getElementById('recentList');
+      const dated = repositoryFiles
+        .filter(f => f.date && !f.path.startsWith('SCHEDS OF FRIENDS/') && f.path.includes('/'))
+        .sort((a, b) => b.date - a.date)
+        .slice(0, 6);
+      if (!dated.length) { section.hidden = true; return; }
+      const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+      const relative = date => {
+        const days = Math.round((date - Date.now()) / 86400000);
+        if (Math.abs(days) < 1) {
+          const hours = Math.round((date - Date.now()) / 3600000);
+          return Math.abs(hours) < 1 ? 'just now' : rtf.format(hours, 'hour');
+        }
+        return rtf.format(days, 'day');
+      };
+      list.replaceChildren(...dated.map(f => {
+        const row = document.createElement('a');
+        row.className = 'recent-row';
+        row.href = blobUrl(f.path);
+        row.target = '_blank';
+        row.rel = 'noopener noreferrer';
+        const folder = f.path.split('/')[0];
+        const code = document.createElement('span');
+        code.className = 'recent-code';
+        code.textContent = folder.split(' - ')[0];
+        const name = document.createElement('span');
+        name.className = 'recent-name';
+        name.textContent = f.path.split('/').pop();
+        name.title = f.path;
+        const when = document.createElement('span');
+        when.className = 'recent-when';
+        when.textContent = relative(f.date);
+        row.append(code, name, when);
+        return row;
+      }));
+      section.hidden = false;
+    }
+
+    // Class schedule (Philippine time)
+    const SCHEDULE = {
+      Tuesday: [['07:30', '10:30', 'CPE 013', '5424'], ['10:30', '12:00', 'MATH 020', '5306'], ['12:00', '13:30', 'GEC 002', '5402']],
+      Wednesday: [['07:30', '10:30', 'CPE 18A', '3201'], ['10:30', '13:30', 'CPE 111', '5424'], ['13:30', '16:30', 'CPE 011A', '5218']],
+      Thursday: [['07:30', '10:30', 'CPE 013', '5426'], ['10:30', '12:00', 'MATH 020', '5306'], ['12:00', '13:30', 'GEC 002', '5402']],
+      Friday: [['07:30', '10:30', 'CPE 021A', '3201'], ['10:30', '12:30', 'CPE 111', '5426'], ['13:30', '15:30', 'PATHFIT 4', '2F']],
+      Saturday: [['07:30', '10:30', 'CPE 011A', '5218'], ['10:30', '12:30', 'CPE 302', '5202'], ['13:30', '16:30', 'CPE 302', '5206'], ['16:30', '19:30', 'CPE 015A', '5310A']]
+    };
+    const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+    const fmtTime = t => { const [h, m] = t.split(':').map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+    const courseByCode = code => courses.find(c => c.code === code) || { title: code, who: '' };
+
+    function manilaNow() {
+      const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Manila', weekday: 'long', hour: '2-digit', minute: '2-digit', hour12: false, year: 'numeric', month: 'long', day: 'numeric' }).formatToParts(new Date());
+      const get = type => (parts.find(p => p.type === type) || {}).value;
+      return { day: get('weekday'), minutes: (Number(get('hour')) % 24) * 60 + Number(get('minute')), label: `${get('weekday')}, ${get('month')} ${get('day')}, ${get('year')}` };
+    }
+
+    function renderSchedule() {
+      const now = manilaNow();
+      const slots = SCHEDULE[now.day] || [];
+      document.getElementById('todayDate').textContent = now.label;
+      const list = document.getElementById('todayList');
+      if (!slots.length) {
+        const empty = document.createElement('div');
+        empty.className = 'file-empty';
+        empty.textContent = 'No classes today.';
+        list.replaceChildren(empty);
+      } else {
+        let nextFound = false;
+        list.replaceChildren(...slots.map(([start, end, code, room]) => {
+          const course = courseByCode(code);
+          let state = 'done', tag = 'Done';
+          if (now.minutes >= toMin(start) && now.minutes < toMin(end)) { state = 'now'; tag = 'Now'; }
+          else if (now.minutes < toMin(start)) { if (!nextFound) { state = 'next'; tag = 'Next'; nextFound = true; } else { state = 'later'; tag = 'Later'; } }
+          const item = document.createElement('div');
+          item.className = `today-item is-${state}`;
+          const time = document.createElement('div');
+          time.className = 'today-time';
+          time.append(fmtTime(start), document.createElement('br'), fmtTime(end));
+          const title = document.createElement('div');
+          title.className = 'today-title';
+          const strong = document.createElement('strong');
+          strong.textContent = `${code} · ${course.title}`;
+          const meta = document.createElement('span');
+          meta.textContent = `Room ${room}${course.who ? ' · ' + course.who : ''}`;
+          title.append(strong, meta);
+          const badge = document.createElement('span');
+          badge.className = 'today-tag';
+          badge.textContent = tag;
+          item.append(time, title, badge);
+          return item;
+        }));
+      }
+
+      const week = document.getElementById('weekGrid');
+      week.replaceChildren(...Object.keys(SCHEDULE).map(day => {
+        const col = document.createElement('div');
+        col.className = 'week-day' + (day === now.day ? ' is-today' : '');
+        const h = document.createElement('h4');
+        h.textContent = day.slice(0, 3);
+        col.append(h);
+        SCHEDULE[day].forEach(([start, end, code, room]) => {
+          const slot = document.createElement('div');
+          slot.className = 'week-slot';
+          const b = document.createElement('b');
+          b.textContent = code;
+          const s = document.createElement('span');
+          s.textContent = `${fmtTime(start)} – ${fmtTime(end)} · ${room}`;
+          slot.append(b, s);
+          col.append(slot);
+        });
+        return col;
+      }));
+    }
+    renderSchedule();
+    setInterval(renderSchedule, 60000);
 
     fileSearch.addEventListener('input', renderFiles);
     courseFilter.addEventListener('change', renderFiles);
@@ -1649,6 +1847,8 @@
     const sectionTitles = {
       dashboard: 'Dashboard',
       courses: 'All courses',
+      schedule: 'Class schedule',
+      recent: 'Recently updated',
       'file-directory': 'File directory',
       'local-models': 'Local model guide'
     };

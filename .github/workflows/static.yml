@@ -2,7 +2,7 @@ name: Deploy GitHub Pages
 
 on:
   push:
-    branches: ["main"] # Change this if your default branch has a different name.
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -10,28 +10,58 @@ permissions:
   pages: write
   id-token: write
 
+# Let a running deployment finish, and keep only the newest queued run.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Check out repository
+      - name: Check out repository (full history for file dates)
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload website files
+      - name: Build site folder
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          # Publish only the website. Course files stay on GitHub, which the dashboard links to.
+          cp dashboard.html index.html 404.html _site/
+          touch _site/.nojekyll
+          python3 .github/scripts/build_manifest.py _site/vault-manifest.json
+
+      - name: Check site folder
+        run: |
+          set -euo pipefail
+          test -s _site/dashboard.html
+          test -s _site/index.html
+          python3 - <<'PY'
+          import json
+          m = json.load(open("_site/vault-manifest.json", encoding="utf-8"))
+          assert m["tree"], "manifest is empty"
+          print("Manifest OK:", len(m["tree"]), "files, commit", m["commit"][:7])
+          PY
+
+      - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
