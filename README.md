@@ -6,7 +6,7 @@
 
 `SY 2026–2027` · `First Semester` · `10 courses` · `Obsidian-friendly`
 
-### [🌐 Open the interactive dashboard](https://mendozaroycpe.github.io/CPE22S1-VAULT/)
+### [🌐 Open the interactive dashboard](https://mendozaroycpe.github.io/CPE22S1-VAULT/dashboard.html)
 
 <sub>Search every file, filter by course, preview notes, and switch to dark mode. It reads this repository live, so it stays current.</sub>
 
@@ -15,8 +15,6 @@
 </div>
 
 ---
-
-> **About the dashboard link.** It works once GitHub Pages is published from the `main` branch root. If the link shows a 404, open **Settings → Pages** and select `main` / `(root)`.
 
 ## 📚 Courses
 
@@ -105,7 +103,7 @@ Each course has its own folder. Contents vary by course:
 
 ## 🚀 Get started
 
-**Browse online:** use the [dashboard](https://mendozaroycpe.github.io/CPE22S1-VAULT/) or the course table above.
+**Browse online:** use the [dashboard](https://mendozaroycpe.github.io/CPE22S1-VAULT/dashboard.html) or the course table above.
 
 **Open in Obsidian:**
 
