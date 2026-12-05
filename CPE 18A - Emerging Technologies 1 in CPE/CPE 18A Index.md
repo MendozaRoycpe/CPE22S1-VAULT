@@ -66,6 +66,11 @@ Source: CPE 018 syllabus. Status is updated as classes happen.
 > - The syllabus has no week numbers or grading information; ask the instructor
 > - It lists only 1 unit of laboratory (3 hours), while your Wednesday block is 3 hours
 
+## Lab Activities
+Lab reports and hands-on activities are kept in `Lab Activities/`.
+- `Lab Activities/Hands-on Activity 1.1 Trying Teachable Machine _ MENDOZA_CPE22S1.pdf`
+- `Lab Activities/tm-my-image-model.zip`
+
 ## Assessments
 | Date | Type | Coverage | Score | Note |
 |---|---|---|---|---|

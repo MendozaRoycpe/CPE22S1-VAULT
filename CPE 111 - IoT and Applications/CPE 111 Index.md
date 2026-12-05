@@ -37,6 +37,10 @@ Copy these from the official syllabus. Add rows as needed.
 | 5 | | Not started | |
 | 6 | | Not started | |
 
+## Lab Activities
+Lab reports and hands-on activities are kept in `Lab Activities/`.
+- `Lab Activities/Activity 1 _ Getting Started with the NodeMCU - Group 3.pdf`
+
 ## Assessments
 | Date | Type | Coverage | Score | Note |
 |---|---|---|---|---|
