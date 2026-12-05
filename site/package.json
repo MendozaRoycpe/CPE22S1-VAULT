@@ -1,0 +1,23 @@
+{
+  "name": "academic-vault-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "React dashboard for the CPE22S1 academic vault, published with GitHub Pages.",
+  "scripts": {
+    "dev": "vite",
+    "manifest": "cd .. && python3 .github/scripts/build_manifest.py site/public/vault-manifest.json",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "dompurify": "^3.2.6",
+    "marked": "^16.4.1",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.4",
+    "vite": "^7.1.9"
+  }
+}

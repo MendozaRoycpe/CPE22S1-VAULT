@@ -64,6 +64,10 @@ Placement of the lessons under each topic is my reading of the materials. Confir
 - `Files/Laboratory Guide.pdf` (TASM and DOSBox setup)
 - `Files/COA_Overview of a Guide to DEBUG.pdf`
 
+## Lab Activities
+Lab reports and hands-on activities are kept in `Lab Activities/`.
+- `Lab Activities/Hands-On Activity 1.1_ Assembly Language Debugging _ Mendoza_Roy.pdf`
+
 ## Assessments
 | Date | Type | Coverage | Score | Note |
 |---|---|---|---|---|

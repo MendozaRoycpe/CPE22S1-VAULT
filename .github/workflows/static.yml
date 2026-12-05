@@ -1,5 +1,8 @@
 name: Deploy GitHub Pages
 
+# Builds the React dashboard in site/ and publishes it to GitHub Pages.
+# Source code: site/   ·   Documentation: site/README.md and the README at the repo root.
+
 on:
   push:
     branches: ["main"]
@@ -28,31 +31,50 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Build site folder
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install dependencies
+        working-directory: site
+        run: npm ci
+
+      - name: Build the React site
+        working-directory: site
+        run: npm run build
+
+      - name: Add manifest and compatibility files
         run: |
           set -euo pipefail
-          mkdir -p _site
-          # Publish only the website. Course files stay on GitHub, which the dashboard links to.
-          cp dashboard.html index.html 404.html _site/
-          touch _site/.nojekyll
-          python3 .github/scripts/build_manifest.py _site/vault-manifest.json
+          # File list with sizes and last-commit dates, so the dashboard avoids GitHub API rate limits.
+          python3 .github/scripts/build_manifest.py site/dist/vault-manifest.json
+          # Keep the older /dashboard.html link working.
+          cp site/dist/index.html site/dist/dashboard.html
+          # Stop GitHub Pages from running Jekyll on the build output.
+          touch site/dist/.nojekyll
 
       - name: Check site folder
         run: |
           set -euo pipefail
-          test -s _site/dashboard.html
-          test -s _site/index.html
+          test -s site/dist/index.html
+          test -s site/dist/dashboard.html
+          test -s site/dist/404.html
+          ls site/dist/assets/*.js >/dev/null
           python3 - <<'PY'
           import json
-          m = json.load(open("_site/vault-manifest.json", encoding="utf-8"))
+          m = json.load(open("site/dist/vault-manifest.json", encoding="utf-8"))
           assert m["tree"], "manifest is empty"
+          assert not any(t["path"].startswith("site/") for t in m["tree"]), "manifest lists website source"
           print("Manifest OK:", len(m["tree"]), "files, commit", m["commit"][:7])
           PY
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: site/dist
 
   deploy:
     needs: build

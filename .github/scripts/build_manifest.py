@@ -10,6 +10,9 @@ import os
 import subprocess
 import sys
 
+# Top-level folders that hold website source, not vault content.
+EXCLUDE_TOP = {"site"}
+
 
 def git(*args):
     return subprocess.check_output(["git", "-c", "core.quotepath=false", *args], text=True)
@@ -17,7 +20,12 @@ def git(*args):
 
 def main(out_path):
     tracked = [p for p in git("ls-files", "-z").split("\0") if p]
-    tracked = [p for p in tracked if not any(part.startswith(".") for part in p.split("/")) and os.path.isfile(p)]
+    tracked = [
+        p for p in tracked
+        if not any(part.startswith(".") for part in p.split("/"))
+        and p.split("/")[0] not in EXCLUDE_TOP
+        and os.path.isfile(p)
+    ]
 
     latest = {}
     current = None
