@@ -11,6 +11,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@every-qrcode/react": "^0.1.2",
     "dompurify": "^3.2.6",
     "marked": "^16.4.1",
     "react": "^19.1.1",

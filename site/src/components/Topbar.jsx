@@ -1,9 +1,9 @@
 import { REPO_URL, BRANCH } from '../config.js';
 import { MenuIcon, SunIcon, MoonIcon } from './Icons.jsx';
 
-export default function Topbar({ crumb, dark, onToggleTheme, menuOpen, onMenu }) {
+export default function Topbar({ stuck, crumb, dark, onToggleTheme, menuOpen, onMenu }) {
   return (
-    <header className="topbar">
+    <header className={`topbar${stuck ? ' is-stuck' : ''}`}>
       <div className="topbar-left">
         <button className="btn-ghost btn-icon menu-button" type="button" aria-label="Open navigation"
           aria-expanded={menuOpen} aria-controls="sidebar" onClick={onMenu}>

@@ -16,10 +16,13 @@ site/
 │  ├─ main.jsx           mounts <App />
 │  ├─ App.jsx            layout and shared state (filters, preview, menu)
 │  ├─ config.js          term, courses, instructors, rooms, weekly schedule
-│  ├─ styles.css         all CSS (light, dark, mobile)
+│  ├─ styles.css         base CSS (light, dark, mobile)
+│  ├─ effects.css        scroll effects, hero, polish; reduced-motion safe
 │  ├─ components/        Sidebar, Topbar, Stats, CourseGrid, Schedule, Recent,
-│  │                     FileExplorer, PreviewModal, Panels, Icons
-│  ├─ hooks/             useVault, useTheme, useActiveSection
+│  │                     FileExplorer, PreviewModal, Share (QR), Panels, Icons,
+│  │                     Reveal, CountUp, ScrollUI
+│  ├─ hooks/             useVault, useTheme, useActiveSection, useNow,
+│  │                     useScrollEffects, useReveal
 │  └─ lib/               vault.js, markdown.js, time.js
 └─ legacy/               earlier single-file dashboards, not part of the build
 ```
@@ -43,6 +46,14 @@ site/
 3. **Refresh** reverses the order: API first, then manifest.
 4. Files in dot-folders and everything under `site/` are excluded.
 5. Previews read `raw.githubusercontent.com`. Markdown goes through `marked`, then `DOMPurify`, so embedded scripts are removed.
+
+## Scroll effects
+
+`hooks/useScrollEffects.js` runs one passive scroll listener and writes two CSS variables on `<html>`: `--progress` (0 to 1, drives the top bar) and `--scroll-y` (px, drives the parallax shapes in the hero). `hooks/useReveal.js` adds `.is-visible` the first time a `.reveal` element enters the viewport. All of it is disabled in `effects.css` under `prefers-reduced-motion: reduce`.
+
+## QR codes
+
+`components/Share.jsx` loads `@every-qrcode/react` on demand (it ships WebGPU code, so it is a separate download). Browsers without WebGPU get a normal SVG QR code. The library accepts short links only, so course targets use `#course=<CODE without spaces>` on the dashboard address; `App.jsx` reads that hash and filters the file list.
 
 ## Changing things
 
