@@ -6,6 +6,9 @@ name: Deploy GitHub Pages
 on:
   push:
     branches: ["main"]
+    # Tasks and notes (Planner/) are read live by the site, so saving them does not need a rebuild.
+    paths-ignore:
+      - "Planner/**"
   workflow_dispatch:
 
 permissions:
