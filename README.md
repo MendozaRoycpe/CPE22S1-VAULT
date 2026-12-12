@@ -26,16 +26,17 @@ The dashboard is a **React** app built with **Vite**. GitHub Actions builds it a
 | [`site/src/main.jsx`](site/src/main.jsx) | Entry point; mounts the app into the page |
 | [`site/src/App.jsx`](site/src/App.jsx) | Root component: page layout, file filters, preview window, mobile menu, `/` and `Esc` shortcuts |
 | [`site/src/config.js`](site/src/config.js) | **The file you edit most:** term, section, course list, instructors, rooms, weekly class schedule |
-| [`site/src/components/`](site/src/components/) | Screen parts: `Sidebar`, `Topbar`, `Stats`, `CourseGrid` (cards with Index, Intro, Labs, Folder links), `Schedule` (Now/Next/Later in Philippine time), `Recent`, `FileExplorer` (search and filters), `PreviewModal`, `Panels` (local-model guide, quick links) |
+| [`site/src/components/`](site/src/components/) | Screen parts: `Sidebar`, `Topbar`, `Stats`, `CourseGrid` (cards with Index, Intro, Labs, Folder links), `Schedule` (front-page hero with the live clock, current or next class, countdown, and the weekly timetable), `Recent`, `FileExplorer` (search and filters), `PreviewModal`, `Share` (QR codes via [Every QR Code](https://github.com/AlbertAZ1992/every-qrcode), MIT), `Panels` (local-model guide, quick links), `Reveal`, `CountUp`, `ScrollUI` (scroll effects) |
 | [`site/src/lib/`](site/src/lib/) | Logic without screens: `vault.js` (loads the file list, classifies files), `markdown.js` (safe Markdown preview with tables, callouts, wikilinks), `time.js` (Manila time helpers) |
-| [`site/src/hooks/`](site/src/hooks/) | `useVault` (data loading), `useTheme` (dark mode), `useActiveSection` (sidebar highlight) |
-| [`site/src/styles.css`](site/src/styles.css) | All styling, including dark mode and the phone layout |
+| [`site/src/hooks/`](site/src/hooks/) | `useVault` (data loading), `useTheme` (dark mode), `useActiveSection` (sidebar highlight), `useNow` (Manila clock), `useScrollEffects` (progress bar, parallax, back-to-top), `useReveal` |
+| [`site/src/styles.css`](site/src/styles.css) | Base styling, including dark mode and the phone layout |
+| [`site/src/effects.css`](site/src/effects.css) | Scroll effects and visual polish: hero, progress bar, reveal-on-scroll, parallax shapes, back-to-top. Turned off for visitors who prefer reduced motion |
 | [`site/public/404.html`](site/public/404.html) | Page shown for unknown addresses |
 | [`.github/workflows/static.yml`](.github/workflows/static.yml) | Installs packages, builds `site/`, adds the file manifest, and deploys to Pages |
 | [`.github/scripts/build_manifest.py`](.github/scripts/build_manifest.py) | Writes `vault-manifest.json` (every vault file with size and last-commit date) so the site does not depend on GitHub API limits |
 | [`site/legacy/`](site/legacy/) | Earlier single-file versions kept for reference: `dashboard-static.html` (previous dashboard), `ai_studio_code.html` (AI Studio draft), `index-redirect.html` |
 
-**How it works.** The site loads `vault-manifest.json` (built at deploy time) to list files, falls back to the live GitHub API, and the **Refresh** button asks the API first. Previews fetch files from `raw.githubusercontent.com`. Course folders and the schedule come from `config.js`.
+**How it works.** The schedule hero is the first thing on the page. QR codes use short links only (the library caps length), so a course QR opens this dashboard with `#course=CPE021A`, which filters the file list. The site loads `vault-manifest.json` (built at deploy time) to list files, falls back to the live GitHub API, and the **Refresh** button asks the API first. Previews fetch files from `raw.githubusercontent.com`. Course folders and the schedule come from `config.js`.
 
 **Run it on your computer** (needs Node.js 20 or newer):
 

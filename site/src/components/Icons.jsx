@@ -19,3 +19,4 @@ export const MoonIcon = make(<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 1
 export const RefreshIcon = make(<><polyline points="23 4 23 10 17 10" /><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" /></>, { strokeWidth: 2.2 });
 export const SearchIcon = make(<><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></>, { strokeWidth: 2.2 });
 export const CloseIcon = make(<><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></>, { strokeWidth: 2.3 });
+export const QrIcon = make(<><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><line x1="14" y1="14" x2="14" y2="17" /><line x1="17" y1="14" x2="21" y2="14" /><line x1="17" y1="17" x2="17" y2="21" /><line x1="21" y1="17" x2="21" y2="21" /><line x1="14" y1="21" x2="14" y2="21" /></>);

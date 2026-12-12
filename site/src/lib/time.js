@@ -29,3 +29,25 @@ export function relativeDate(date) {
   }
   return rtf.format(days, 'day');
 }
+
+export const minutesToTime = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+
+// "1h 20m", "45m", "under 1m"
+export function formatDuration(minutes) {
+  const m = Math.max(0, Math.round(minutes));
+  if (m < 1) return 'under 1m';
+  const h = Math.floor(m / 60);
+  return h ? `${h}h${m % 60 ? ` ${m % 60}m` : ''}` : `${m}m`;
+}
+
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+// First class on a later day: { day, label ('Tomorrow' or weekday), slot } or null.
+export function nextClassDay(schedule, today) {
+  const start = DAYS.indexOf(today);
+  for (let offset = 1; offset <= 7; offset++) {
+    const day = DAYS[(start + offset) % 7];
+    if (schedule[day] && schedule[day].length) return { day, label: offset === 1 ? 'Tomorrow' : day, slot: schedule[day][0] };
+  }
+  return null;
+}

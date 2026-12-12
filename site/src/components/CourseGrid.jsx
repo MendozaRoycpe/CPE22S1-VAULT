@@ -1,7 +1,9 @@
 import { COURSES, LAB_FOLDER } from '../config.js';
 import { blobUrl, treeUrl } from '../lib/vault.js';
+import { courseColor } from '../lib/colors.js';
+import Reveal from './Reveal.jsx';
 
-function CourseCard({ course, files, loaded, onFilter }) {
+function CourseCard({ course, files, loaded, onFilter, onQr, index }) {
   const own = files.filter(f => f.path.startsWith(`${course.folder}/`));
   const code = course.code.toLowerCase();
   const indexFile =
@@ -16,7 +18,7 @@ function CourseCard({ course, files, loaded, onFilter }) {
 
   const external = { target: '_blank', rel: 'noopener noreferrer' };
   return (
-    <article className="course-card">
+    <Reveal as="article" className="course-card" index={index % 4} style={{ '--accent': courseColor(course.code) }}>
       <span className="course-code">
         {rest.length ? <>{prefix}<br />{rest.join(' ')}</> : course.code}
       </span>
@@ -45,26 +47,27 @@ function CourseCard({ course, files, loaded, onFilter }) {
           <a className="small-link" {...external} aria-label={`Open ${course.code} lab activities on GitHub`}
             href={treeUrl(`${course.folder}/${LAB_FOLDER}`)}>Labs ↗</a>
         )}
+        <button type="button" className="small-link" title={`QR code for ${course.code}`} onClick={() => onQr(course.code)}>QR</button>
         <a className="small-link" {...external} aria-label={`Open ${course.code} folder on GitHub`}
           href={treeUrl(course.folder)}>Folder ↗</a>
       </div>
-    </article>
+    </Reveal>
   );
 }
 
-export default function CourseGrid({ files, loaded, onFilter }) {
+export default function CourseGrid({ files, loaded, onFilter, onQr }) {
   return (
     <section id="courses" aria-labelledby="courses-title">
-      <div className="section-head">
+      <Reveal className="section-head">
         <div>
           <h2 id="courses-title">Course directory</h2>
           <p>Filter the file explorer below by subject, or open a folder, index, or lab activities directly on GitHub.</p>
         </div>
         <span className="course-count">{COURSES.length} courses</span>
-      </div>
+      </Reveal>
       <div className="course-grid">
-        {COURSES.map(course => (
-          <CourseCard key={course.code} course={course} files={files} loaded={loaded} onFilter={onFilter} />
+        {COURSES.map((course, index) => (
+          <CourseCard key={course.code} course={course} files={files} loaded={loaded} onFilter={onFilter} onQr={onQr} index={index} />
         ))}
       </div>
     </section>
