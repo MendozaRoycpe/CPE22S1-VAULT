@@ -7,7 +7,7 @@ import Reveal from './Reveal.jsx';
 
 const EveryQRCode = lazy(() => import('@every-qrcode/react').then(m => ({ default: m.EveryQRCode })));
 
-const siteUrl = () => `${location.origin}${location.pathname}`.replace(/(index|dashboard)\.html$/, '');
+export const siteUrl = () => `${location.origin}${location.pathname}`.replace(/(index|dashboard)\.html$/, '');
 
 // The library encodes short links only (about 60 bytes). A course link therefore points back to this
 // dashboard with a short "#course=CPE021A" address, which App.jsx turns into a file filter.

@@ -22,14 +22,15 @@ The dashboard is a **React** app built with **Vite**. GitHub Actions builds it a
 
 | Location | What it does |
 |---|---|
-| [`site/index.html`](site/index.html) | Page shell: title, description, and a small script that applies the saved light/dark theme before first paint |
+| [`site/index.html`](site/index.html) | Page shell: title, description, and dark theme set on the page, and the font link |
 | [`site/src/main.jsx`](site/src/main.jsx) | Entry point; mounts the app into the page |
 | [`site/src/App.jsx`](site/src/App.jsx) | Root component: page layout, file filters, preview window, mobile menu, `/` and `Esc` shortcuts |
 | [`site/src/config.js`](site/src/config.js) | **The file you edit most:** term, section, course list, instructors, rooms, weekly class schedule |
-| [`site/src/components/`](site/src/components/) | Screen parts: `Sidebar`, `Topbar`, `Stats`, `CourseGrid` (cards with Index, Intro, Labs, Folder links), `Schedule` (front-page hero with the live clock, current or next class, countdown, and the weekly timetable), `Recent`, `FileExplorer` (search and filters), `PreviewModal`, `Share` (QR codes via [Every QR Code](https://github.com/AlbertAZ1992/every-qrcode), MIT), `Panels` (local-model guide, quick links), `Reveal`, `CountUp`, `ScrollUI` (scroll effects) |
-| [`site/src/lib/`](site/src/lib/) | Logic without screens: `vault.js` (loads the file list, classifies files), `markdown.js` (safe Markdown preview with tables, callouts, wikilinks), `time.js` (Manila time helpers) |
-| [`site/src/hooks/`](site/src/hooks/) | `useVault` (data loading), `useTheme` (dark mode), `useActiveSection` (sidebar highlight), `useNow` (Manila clock), `useScrollEffects` (progress bar, parallax, back-to-top), `useReveal` |
+| [`site/src/components/`](site/src/components/) | Screen parts: `Sidebar`, `Topbar`, `Stats`, `CourseGrid` (cards with Index, Intro, Labs, Folder links), `Schedule` (front-page hero with the live clock, current or next class, countdown, and the weekly timetable), `Recent`, `FileExplorer` (search and filters), `PreviewModal`, `Intro` (full-screen tree that turns into a QR code as you scroll, then hands over to the schedule), `Planner` + `GitHubSync` (tasks and notes saved to GitHub), `Share` (QR codes via [Every QR Code](https://github.com/AlbertAZ1992/every-qrcode), MIT), `Panels` (local-model guide, quick links), `Reveal`, `CountUp`, `ScrollUI` (scroll effects) |
+| [`site/src/lib/`](site/src/lib/) | Logic without screens: `planner.js` (Tasks.md / Notes.md format and merge), `github.js` (GitHub Contents API client), `vault.js` (loads the file list, classifies files), `markdown.js` (safe Markdown preview with tables, callouts, wikilinks), `time.js` (Manila time helpers) |
+| [`site/src/hooks/`](site/src/hooks/) | `useVault` (data loading), `useActiveSection` (sidebar highlight), `useNow` (Manila clock), `useScrollEffects` (progress bar, parallax, back-to-top), `useReveal`, `useSyncedList` (tasks/notes kept in step with GitHub) |
 | [`site/src/styles.css`](site/src/styles.css) | Base styling, including dark mode and the phone layout |
+| [`site/src/now-ui.css`](site/src/now-ui.css) | The Now UI-style layer, loaded last: dark palette, frosted-glass sidebar (hideable), floating top bar, pill buttons, rounded glass cards, the tree intro, and the planner |
 | [`site/src/effects.css`](site/src/effects.css) | Scroll effects and visual polish: hero, progress bar, reveal-on-scroll, parallax shapes, back-to-top. Turned off for visitors who prefer reduced motion |
 | [`site/public/404.html`](site/public/404.html) | Page shown for unknown addresses |
 | [`.github/workflows/static.yml`](.github/workflows/static.yml) | Installs packages, builds `site/`, adds the file manifest, and deploys to Pages |
@@ -37,6 +38,8 @@ The dashboard is a **React** app built with **Vite**. GitHub Actions builds it a
 | [`site/legacy/`](site/legacy/) | Earlier single-file versions kept for reference: `dashboard-static.html` (previous dashboard), `ai_studio_code.html` (AI Studio draft), `index-redirect.html` |
 
 **How it works.** The schedule hero is the first thing on the page. QR codes use short links only (the library caps length), so a course QR opens this dashboard with `#course=CPE021A`, which filters the file list. The site loads `vault-manifest.json` (built at deploy time) to list files, falls back to the live GitHub API, and the **Refresh** button asks the API first. Previews fetch files from `raw.githubusercontent.com`. Course folders and the schedule come from `config.js`.
+
+**Tasks and notes (two-way GitHub sync).** The *Tasks and notes* section keeps assignments and notes in `Planner/Tasks.md` and `Planner/Notes.md`. Tasks use the Obsidian Tasks format (`- [ ] [CPE 013] Lab 3 📅 2026-12-20 ^id`). Without a token the page only reads them (and keeps your edits in the browser). To save to GitHub, press **Connect GitHub** and paste a fine-grained token limited to this repository with *Contents: Read and write*. The token stays in your browser. Edits are committed to `main` about 1.5 seconds after you make them; changes made on GitHub or in Obsidian appear on the next sync (page focus, every minute, or **Sync now**). Both sides are merged by item id, so a change on one side does not erase the other. Commits that only touch `Planner/` do not trigger a site rebuild.
 
 **Run it on your computer** (needs Node.js 20 or newer):
 
@@ -118,6 +121,7 @@ Each course has its own folder. Contents vary by course:
 | `Quizzes and Exams/` | Assessment-related materials |
 | `Files/` | Slides, handouts, and other course resources |
 | `Lab Activities/` | Lab reports, hands-on activities, and experiment files (CPE courses) |
+| `Planner/` | `Tasks.md` and `Notes.md`, written by the dashboard and editable in Obsidian |
 
 <details>
 <summary><strong>After every class</strong></summary>

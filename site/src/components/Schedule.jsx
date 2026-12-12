@@ -64,12 +64,12 @@ export default function Schedule({ syncLabel, syncWarn }) {
 
   return (
     <div id="schedule">
-      <Reveal as="section" className="hero" aria-labelledby="page-title">
+      <Reveal as="section" className="hero" aria-labelledby="today-title">
         <div className="hero-bg" aria-hidden="true"><span className="blob b1" /><span className="blob b2" /><span className="blob b3" /></div>
         <div className="hero-head">
           <div>
             <div className="eyebrow">Class schedule · {TERM}</div>
-            <h1 id="page-title">Today at a glance</h1>
+            <h2 id="today-title">Today at a glance</h2>
             <p>{now.label} · Philippine time · verify rooms against the official schedule.</p>
           </div>
           <div className="hero-side">

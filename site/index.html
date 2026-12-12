@@ -1,26 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111a2b">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0b0e1a">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="Interactive dashboard for the CPE22S1 academic vault: courses, class schedule, lab activities, and a searchable file directory.">
   <meta property="og:title" content="Academic Vault · CPE22S1">
   <meta property="og:description" content="Course folders, class schedule, lab activities, and a searchable file directory for section CPE21S1.">
   <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
   <title>Academic Vault Dashboard · CPE22S1</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23536dfe'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3EV%3C/text%3E%3C/svg%3E">
-  <script>
-    // Apply the saved theme before the first paint to avoid a light flash.
-    (function () {
-      try {
-        var saved = localStorage.getItem('vault-theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (saved === 'dark' || (!saved && prefersDark)) document.documentElement.setAttribute('data-theme', 'dark');
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body>
   <div id="root"></div>

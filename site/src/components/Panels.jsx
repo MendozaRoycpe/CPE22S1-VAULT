@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { REPO_URL, BRANCH } from '../config.js';
+import { REPO_URL } from '../config.js';
 
 const CLONE_CMD = `git clone ${REPO_URL}.git`;
 
@@ -26,28 +26,6 @@ export function LocalModels() {
       <div className="clone-box">
         <code>{CLONE_CMD}</code>
         <button className="copy-btn" type="button" onClick={copy}>{label}</button>
-      </div>
-    </section>
-  );
-}
-
-export function QuickAccess() {
-  const links = [
-    ['Browse repository root', REPO_URL],
-    ['Recent commits & updates', `${REPO_URL}/commits/${BRANCH}`],
-    ['Read the vault guide', `${REPO_URL}/blob/${BRANCH}/README.md`],
-    ['Get Obsidian', 'https://obsidian.md/']
-  ];
-  return (
-    <section className="panel" aria-labelledby="shortcuts-title">
-      <h3 id="shortcuts-title">Quick access</h3>
-      <p className="panel-desc">Open repository resources and companion tools.</p>
-      <div className="quick-links">
-        {links.map(([label, href]) => (
-          <a className="quick-link" key={href} href={href} target="_blank" rel="noopener noreferrer">
-            <span>{label}</span><span>↗</span>
-          </a>
-        ))}
       </div>
     </section>
   );
