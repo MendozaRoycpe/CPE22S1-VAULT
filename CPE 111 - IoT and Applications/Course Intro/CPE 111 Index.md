@@ -3,7 +3,7 @@ type: course
 code: CPE 111
 course: IoT and Applications
 section: CPE21S1
-term: First Semester SY 2026-2027
+term: Second Semester SY 2026-2027
 instructor: Engr. Lloyd Aldrin Pornobi
 tags: [course, cpe111]
 ---

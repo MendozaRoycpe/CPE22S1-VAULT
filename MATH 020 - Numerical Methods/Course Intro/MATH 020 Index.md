@@ -3,7 +3,7 @@ type: course
 code: MATH 020
 course: Numerical Methods
 section: CPE21S1
-term: First Semester SY 2026-2027
+term: Second Semester SY 2026-2027
 instructor: Jose Grayson Atun
 tags: [course, math020]
 ---

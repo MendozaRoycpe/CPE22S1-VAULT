@@ -3,7 +3,7 @@ type: course-intro
 code: CPE 021A
 course: Computer Architecture and Organization
 section: CPE21S1
-term: First Semester SY 2026-2027
+term: Second Semester SY 2026-2027
 instructor: Engr. Leah Belaya
 date: 2026-12-03
 tags: [course, cpe021a, introduction]
@@ -18,7 +18,7 @@ CPE 021A is a course of the Computer Engineering program for section CPE21S1 at 
 | Item | Detail |
 |---|---|
 | Section | CPE21S1 |
-| Term | First Semester SY 2026-2027 |
+| Term | Second Semester SY 2026-2027 |
 | Class meetings | Friday 7:30-10:30 AM (Room 3201) |
 
 ## 2. Instructor
@@ -53,7 +53,7 @@ The course studies how computer technology evolved and how that shaped computer 
 ## 4. Persons, Dates, and Events
 | Person | Date | What happened |
 |---|---|---|
-| Engr. Leah Belaya | First Semester SY 2026-2027 | Class instructor for CPE 021A |
+| Engr. Leah Belaya | Second Semester SY 2026-2027 | Class instructor for CPE 021A |
 | Engr. Roman M. Richard | To be confirmed | Named as instructor on the syllabus; prepared the DEBUG overview |
 | John von Neumann | 1945-1946 | Stored-program idea and the IAS computer, studied in [[2026-12-03 Computer History and the IAS Computer]] |
 

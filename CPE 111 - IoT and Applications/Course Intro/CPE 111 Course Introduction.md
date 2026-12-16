@@ -3,7 +3,7 @@ type: course-intro
 code: CPE 111
 course: IoT and Applications
 section: CPE21S1
-term: First Semester SY 2026-2027
+term: Second Semester SY 2026-2027
 instructor: Engr. Lloyd Aldrin Pornobi
 date: 2026-12-03
 tags: [course, cpe111, introduction]
@@ -18,7 +18,7 @@ CPE 111 is a course of the Computer Engineering program for section CPE21S1 at t
 | Item | Detail |
 |---|---|
 | Section | CPE21S1 |
-| Term | First Semester SY 2026-2027 |
+| Term | Second Semester SY 2026-2027 |
 | Class meetings | Wednesday 10:30 AM-1:30 PM (Room 5424); Friday 10:30 AM-12:30 PM (Room 5426) |
 
 ## 2. Instructor
@@ -34,7 +34,7 @@ Not provided yet. Add the syllabus to [[CPE 111 Index]] when you receive it.
 ## 4. Persons, Dates, and Events
 | Person | Date | What happened |
 |---|---|---|
-| Engr. Lloyd Aldrin Pornobi | First Semester SY 2026-2027 | Class instructor for CPE 111 |
+| Engr. Lloyd Aldrin Pornobi | Second Semester SY 2026-2027 | Class instructor for CPE 111 |
 
 ## 5. Open Items
 - Syllabus and course topics

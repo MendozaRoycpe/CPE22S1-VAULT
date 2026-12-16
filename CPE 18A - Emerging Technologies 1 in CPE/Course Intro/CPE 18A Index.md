@@ -3,7 +3,7 @@ type: course
 code: CPE 18A
 course: Emerging Technologies 1 in CPE
 section: CPE21S1
-term: First Semester SY 2026-2027
+term: Second Semester SY 2026-2027
 instructor: Engr. Ji Han Gang
 tags: [course, cpe18a]
 ---

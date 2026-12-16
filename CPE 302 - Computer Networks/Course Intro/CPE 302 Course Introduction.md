@@ -3,7 +3,7 @@ type: course-intro
 code: CPE 302
 course: Computer Networks
 section: CPE21S1
-term: First Semester SY 2026-2027
+term: Second Semester SY 2026-2027
 instructor: Noel Jason Lusung
 date: 2026-12-03
 tags: [course, cpe302, introduction]
@@ -18,7 +18,7 @@ CPE 302 is a course of the Computer Engineering program for section CPE21S1 at t
 | Item | Detail |
 |---|---|
 | Section | CPE21S1 |
-| Term | First Semester SY 2026-2027 |
+| Term | Second Semester SY 2026-2027 |
 | Class meetings | Saturday 10:30 AM-12:30 PM (Room 5202); Saturday 1:30-4:30 PM (Room 5206) |
 
 ## 2. Instructor
@@ -34,7 +34,7 @@ Not provided yet. Add the syllabus to [[CPE 302 Index]] when you receive it.
 ## 4. Persons, Dates, and Events
 | Person | Date | What happened |
 |---|---|---|
-| Noel Jason Lusung | First Semester SY 2026-2027 | Class instructor for CPE 302 |
+| Noel Jason Lusung | Second Semester SY 2026-2027 | Class instructor for CPE 302 |
 
 ## 5. Open Items
 - Syllabus and course topics
