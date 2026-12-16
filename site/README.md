@@ -1,6 +1,6 @@
 # Academic Vault website (`site/`)
 
-React + Vite source for the dashboard at <https://mendozaroycpe.github.io/CPE22S1-VAULT/>.
+React + Vite source for the website at <https://mendozaroycpe.github.io/CPE22S1-VAULT/>.
 The main README at the repository root has the summary table; this file has the working details.
 
 ## Layout
@@ -14,18 +14,18 @@ site/
 │  └─ 404.html           not-found page (copied as-is)
 ├─ src/
 │  ├─ main.jsx           mounts <App />
-│  ├─ App.jsx            layout and shared state (filters, preview, menu)
+│  ├─ App.jsx            page flow (tree, schedule, notes), side menu, library, dialogs
 │  ├─ config.js          term, courses, instructors, rooms, weekly schedule
 │  ├─ styles.css         base CSS (light, dark, mobile)
 │  ├─ now-ui.css         Now UI-style layer: dark palette, glass sidebar, intro, planner
+│  ├─ site.css           website layer: course list, settings menu, library, quick note
 │  ├─ effects.css        scroll effects, hero, polish; reduced-motion safe
-│  ├─ components/        Sidebar, Topbar, Stats, CourseGrid, Schedule, Recent,
-│  │                     FileExplorer, PreviewModal, Intro (tree), Planner, GitHubSync,
-│  │                     Share (QR), Panels, Icons,
-│  │                     Reveal, CountUp, ScrollUI
+│  ├─ components/        Sidebar, SettingsMenu, Topbar, Intro (tree), Schedule, Planner,
+│  │                     QuickNote, Library (cabinet + reader), FilePreview, Modal,
+│  │                     GitHubSync, Share (QR), Panels, Icons, Reveal, ScrollUI
 │  ├─ hooks/             useVault, useActiveSection, useNow,
 │  │                     useScrollEffects, useReveal, useSyncedList
-│  └─ lib/               vault.js, markdown.js, time.js, planner.js, github.js, colors.js
+│  └─ lib/               vault.js, structure.js, accent.js, markdown.js, time.js, planner.js, github.js, colors.js
 └─ legacy/               earlier single-file dashboards, not part of the build
 ```
 
@@ -49,6 +49,26 @@ site/
 4. Files in dot-folders and everything under `site/` are excluded.
 5. Previews read `raw.githubusercontent.com`. Markdown goes through `marked`, then `DOMPurify`, so embedded scripts are removed.
 
+## Page flow and menus
+
+1. **Tree** (`Intro.jsx`) at the very top, then the **schedule**, then **Notes and tasks**.
+2. **Side menu** (hide or show with the round button): page links, a **File cabinet** button, one entry per course, and **Settings** at the bottom.
+3. **Settings** (`SettingsMenu.jsx`): accent color, GitHub sync, phone QR, local model guide, and links to the README, repository, commits and Obsidian.
+4. **Quick note** (`QuickNote.jsx`): the round pencil button at the bottom right adds a note from anywhere and has a "Go to notes" shortcut. It shares the notes list with the Notes section, so both stay in sync.
+
+## Course library
+
+`components/Library.jsx` is the panel that pulls out from the side menu.
+
+- **Cabinet:** folders fan out one by one. *By folder* lists the six head folders, each holding the courses. *By course* lists the courses, each holding the six folders. Opening a folder slides its list down. The animation is plain CSS (`drawerOut`, `fileIn`, `rowIn` in `site.css`).
+- **Reader:** a course opens with a rail of its six folders, the files in the chosen folder (lectures grouped as Raw / Finalized notes / Reviewers, laboratories grouped as Laboratory 1..n), and a preview pane (`FilePreview.jsx`). Markdown, images and text show inline. PDFs, Office files and archives get "Open on GitHub" and "Download" buttons.
+- `lib/structure.js` groups the flat file list into those folders using `FOLDERS` in `config.js`.
+- A link such as `#course=CPE021A` (used by the QR codes) opens that course directly.
+
+## Accent color
+
+`lib/accent.js` sets `--orange`, `--orange-2`, `--accent-rgb`, `--accent-2-rgb` and `--on-accent` on `<html>` and saves the choice in `localStorage` (`vault-accent`). `main.jsx` applies it before the first render. Presets are listed in `ACCENTS`; the rainbow swatch opens a custom color picker. Dark remains the only theme.
+
 ## Scroll effects
 
 `hooks/useScrollEffects.js` runs one passive scroll listener and writes two CSS variables on `<html>`: `--progress` (0 to 1, drives the top bar) and `--scroll-y` (px, drives the parallax shapes in the hero). `hooks/useReveal.js` adds `.is-visible` the first time a `.reveal` element enters the viewport. All of it is disabled in `effects.css` under `prefers-reduced-motion: reduce`.
@@ -66,7 +86,7 @@ site/
 
 ## QR codes
 
-`components/Share.jsx` loads `@every-qrcode/react` on demand (it ships WebGPU code, so it is a separate download). Browsers without WebGPU get a normal SVG QR code. The library accepts short links only, so course targets use `#course=<CODE without spaces>` on the dashboard address; `App.jsx` reads that hash and filters the file list.
+`components/Share.jsx` loads `@every-qrcode/react` on demand (it ships WebGPU code, so it is a separate download). Browsers without WebGPU get a normal SVG QR code. The library accepts short links only, so course targets use `#course=<CODE without spaces>` on the site address; `App.jsx` reads that hash and opens the course in the library.
 
 ## Changing things
 
@@ -76,7 +96,8 @@ site/
 | Add or rename a course | `COURSES` in `src/config.js` (and create the folder in the repo) |
 | Add a class slot | `SCHEDULE` in `src/config.js` (24-hour times, Philippine time) |
 | Rename a head folder | `FOLDERS` in `site/src/config.js` (and `HEAD_FOLDERS` in `.github/scripts/build_structure.py`) |
-| Colors and spacing | CSS variables at the top of `src/styles.css` |
+| Accent color presets | `ACCENTS` in `src/lib/accent.js` |
+| Colors and spacing | CSS variables at the top of `src/now-ui.css` |
 
 ## Deployment
 

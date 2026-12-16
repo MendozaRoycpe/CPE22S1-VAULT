@@ -6,7 +6,7 @@
 
 `SY 2026–2027` · `First Semester` · `10 courses` · `Obsidian-friendly`
 
-### [🌐 Open the interactive dashboard](https://mendozaroycpe.github.io/CPE22S1-VAULT/)
+### [🌐 Open the website](https://mendozaroycpe.github.io/CPE22S1-VAULT/)
 
 <sub>Search every file, filter by course, preview notes, and switch to dark mode. It reads this repository live, so it stays current.</sub>
 
@@ -18,7 +18,7 @@
 
 ## 🧩 Website code: where it is and what it does
 
-The dashboard is a **React** app built with **Vite**. GitHub Actions builds it and publishes it to GitHub Pages on every push to `main`. The source lives in [`site/`](site/); nothing in it is hand-copied into the published site.
+The website is a **React** app built with **Vite**. GitHub Actions builds it and publishes it to GitHub Pages on every push to `main`. The source lives in [`site/`](site/); nothing in it is hand-copied into the published site.
 
 | Location | What it does |
 |---|---|
@@ -38,7 +38,7 @@ The dashboard is a **React** app built with **Vite**. GitHub Actions builds it a
 | [`.github/scripts/build_manifest.py`](.github/scripts/build_manifest.py) | Writes `vault-manifest.json` (every vault file with size and last-commit date) so the site does not depend on GitHub API limits |
 | [`site/legacy/`](site/legacy/) | Earlier single-file versions kept for reference: `dashboard-static.html` (previous dashboard), `ai_studio_code.html` (AI Studio draft), `index-redirect.html` |
 
-**How it works.** The schedule hero is the first thing on the page. QR codes use short links only (the library caps length), so a course QR opens this dashboard with `#course=CPE021A`, which filters the file list. The site loads `vault-manifest.json` (built at deploy time) to list files, falls back to the live GitHub API, and the **Refresh** button asks the API first. Previews fetch files from `raw.githubusercontent.com`. Course folders and the schedule come from `config.js`.
+**How it works.** The page runs tree, then schedule, then notes. Courses live in the side menu as a file cabinet and open inside the site. README, GitHub, GitHub sync, the phone QR code and the accent color picker are in **Settings** at the bottom of the side menu. QR codes use short links only (the library caps length), so a course QR opens this site with `#course=CPE021A`. The site loads `vault-manifest.json` (built at deploy time) to list files and falls back to the live GitHub API. Previews fetch files from `raw.githubusercontent.com`. Course folders and the schedule come from `config.js`.
 
 **Tasks and notes (two-way GitHub sync).** The *Tasks and notes* section keeps assignments and notes in `Planner/Tasks.md` and `Planner/Notes.md`. Tasks use the Obsidian Tasks format (`- [ ] [CPE 013] Lab 3 📅 2026-12-20 ^id`). Without a token the page only reads them (and keeps your edits in the browser). To save to GitHub, press **Connect GitHub** and paste a fine-grained token limited to this repository with *Contents: Read and write*. The token stays in your browser. Edits are committed to `main` about 1.5 seconds after you make them; changes made on GitHub or in Obsidian appear on the next sync (page focus, every minute, or **Sync now**). Both sides are merged by item id, so a change on one side does not erase the other. Commits that only touch `Planner/` do not trigger a site rebuild.
 

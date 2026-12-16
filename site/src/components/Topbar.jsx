@@ -1,7 +1,6 @@
-import { REPO_URL, BRANCH } from '../config.js';
-import { MenuIcon } from './Icons.jsx';
+import { MenuIcon, FolderIcon } from './Icons.jsx';
 
-export default function Topbar({ stuck, crumb, sidebarHidden, menuOpen, onMenu }) {
+export default function Topbar({ stuck, crumb, sidebarHidden, menuOpen, onMenu, onLibrary }) {
   return (
     <header className={`topbar${stuck ? ' is-stuck' : ''}`}>
       <div className="topbar-left">
@@ -10,15 +9,10 @@ export default function Topbar({ stuck, crumb, sidebarHidden, menuOpen, onMenu }
           aria-expanded={sidebarHidden ? false : true} aria-controls="sidebar" data-open={menuOpen ? 'true' : 'false'} onClick={onMenu}>
           <MenuIcon size={18} />
         </button>
-        <div className="crumb">Workspace <span aria-hidden="true">/</span> <strong>{crumb}</strong></div>
+        <div className="crumb">Academic Vault <span aria-hidden="true">/</span> <strong>{crumb}</strong></div>
       </div>
       <div className="top-actions">
-        <a className="btn-ghost" href={`${REPO_URL}/blob/${BRANCH}/README.md`} target="_blank" rel="noopener noreferrer">
-          <span>README</span><span aria-hidden="true">↗</span>
-        </a>
-        <a className="btn-ghost" href={REPO_URL} target="_blank" rel="noopener noreferrer">
-          <span>GitHub</span><span aria-hidden="true">↗</span>
-        </a>
+        <button type="button" className="btn-ghost" onClick={onLibrary}><FolderIcon size={15} /><span>Courses</span></button>
       </div>
     </header>
   );

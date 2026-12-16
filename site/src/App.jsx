@@ -1,77 +1,69 @@
-// Root component: owns shared state (filters, preview, mobile drawer) and lays out the page.
-import { useCallback, useEffect, useRef, useState } from 'react';
+// Root component: page flow (tree, schedule, notes), the side menu with the course library, and shared state.
+import { useCallback, useEffect, useState } from 'react';
 import { COURSES, TERM_SHORT } from './config.js';
 import { useVault } from './hooks/useVault.js';
 import { useActiveSection } from './hooks/useActiveSection.js';
 import { useScrollEffects } from './hooks/useScrollEffects.js';
+import { useSyncedList } from './hooks/useSyncedList.js';
 import Sidebar, { SECTIONS } from './components/Sidebar.jsx';
 import Topbar from './components/Topbar.jsx';
 import ScrollUI from './components/ScrollUI.jsx';
 import Intro from './components/Intro.jsx';
-import Planner from './components/Planner.jsx';
-import GitHubSync from './components/GitHubSync.jsx';
-import { getToken } from './lib/github.js';
-import Share from './components/Share.jsx';
-import Stats from './components/Stats.jsx';
-import CourseGrid from './components/CourseGrid.jsx';
 import Schedule from './components/Schedule.jsx';
-import Recent from './components/Recent.jsx';
-import FileExplorer from './components/FileExplorer.jsx';
-import PreviewModal from './components/PreviewModal.jsx';
+import Planner from './components/Planner.jsx';
+import QuickNote from './components/QuickNote.jsx';
+import Library from './components/Library.jsx';
+import Modal from './components/Modal.jsx';
+import GitHubSync from './components/GitHubSync.jsx';
+import Share from './components/Share.jsx';
 import { LocalModels } from './components/Panels.jsx';
+import { getToken } from './lib/github.js';
 
-const OBSERVED = ['top', 'schedule', 'planner', 'courses', 'recent', 'file-directory', 'share', 'local-models'];
-const TITLES = { ...Object.fromEntries(SECTIONS.map(s => [s.id, s.label])), recent: 'Recently updated' };
+const OBSERVED = SECTIONS.map(s => s.id);
+const TITLES = Object.fromEntries(SECTIONS.map(s => [s.id, s.label]));
+
+const readHidden = () => { try { return localStorage.getItem('vault-sidebar') === 'hidden'; } catch (e) { return false; } };
+const storeHidden = hidden => { try { localStorage.setItem('vault-sidebar', hidden ? 'hidden' : 'shown'); } catch (e) { /* storage unavailable */ } };
 
 export default function App() {
   const vault = useVault();
-  const [filters, setFilters] = useState({ query: '', folder: '', type: '' });
-  const [preview, setPreview] = useState(null);
+  const [library, setLibrary] = useState(null); // null = closed, else { course, head, file }
   const [drawer, setDrawer] = useState(false);
-  const [hidden, setHidden] = useState(() => { try { return localStorage.getItem('vault-sidebar') === 'hidden'; } catch (e) { return false; } });
-  const [syncOpen, setSyncOpen] = useState(false);
+  const [hidden, setHidden] = useState(readHidden);
+  const [dialog, setDialog] = useState(null); // 'sync' | 'qr' | 'models'
   const [token, setTokenState] = useState(getToken);
-  const [openTasks, setOpenTasks] = useState(0);
-  const searchRef = useRef(null);
+  const [shareKey, setShareKey] = useState('site');
   const active = useActiveSection(OBSERVED);
   const { stuck, showTop } = useScrollEffects();
-  const [shareKey, setShareKey] = useState('site');
+  const tasks = useSyncedList('tasks', token);
+  const notes = useSyncedList('notes', token);
+  const openTasks = tasks.items.filter(t => !t.done).length;
 
-  // The menu button hides/shows the sidebar on desktop and opens the slide-in drawer on phones.
+  // The menu button hides/shows the side menu on desktop and opens the slide-in drawer on phones.
   const toggleMenu = useCallback(() => {
     if (window.matchMedia('(max-width: 720px)').matches) { setDrawer(o => !o); return; }
-    setHidden(h => {
-      const next = !h;
-      try { localStorage.setItem('vault-sidebar', next ? 'hidden' : 'shown'); } catch (e) { /* storage unavailable */ }
-      return next;
-    });
+    setHidden(h => { storeHidden(!h); return !h; });
   }, []);
   const hideMenu = useCallback(() => {
     if (window.matchMedia('(max-width: 720px)').matches) { setDrawer(false); return; }
-    setHidden(true);
-    try { localStorage.setItem('vault-sidebar', 'hidden'); } catch (e) { /* storage unavailable */ }
+    setHidden(true); storeHidden(true);
   }, []);
 
-  const filterByCourse = useCallback(folder => {
-    setFilters(f => ({ ...f, folder }));
-    document.getElementById('file-directory')?.scrollIntoView({ behavior: 'smooth' });
+  const openLibrary = useCallback(() => { setLibrary(l => l || { course: null, head: 'intro', file: null }); setDrawer(false); }, []);
+  const openCourse = useCallback(code => { setLibrary({ course: code, head: 'intro', file: null }); setDrawer(false); }, []);
+  const closeLibrary = useCallback(() => {
+    setLibrary(null);
+    if (location.hash.startsWith('#course=')) history.replaceState(null, '', location.pathname + location.search);
   }, []);
 
-  const showQr = useCallback(key => {
-    setShareKey(key);
-    document.getElementById('share')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }, []);
-
-  // Deep link from a QR code: #course=CPE021A filters the file list to that course.
+  // Deep link from a QR code: #course=CPE021A opens that course in the library.
   useEffect(() => {
     const apply = () => {
       const match = location.hash.match(/^#course=([^&]+)/);
       if (!match) return;
       const wanted = decodeURIComponent(match[1]).replace(/\s+/g, '').toLowerCase();
       const course = COURSES.find(c => c.code.replace(/\s+/g, '').toLowerCase() === wanted);
-      if (!course) return;
-      setFilters(f => ({ ...f, folder: course.folder }));
-      setTimeout(() => document.getElementById('file-directory')?.scrollIntoView({ behavior: 'smooth' }), 400);
+      if (course) setLibrary({ course: course.code, head: 'intro', file: null });
     };
     apply();
     window.addEventListener('hashchange', apply);
@@ -79,44 +71,36 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const onKey = e => {
-      if (e.key === 'Escape') { setPreview(null); setDrawer(false); setSyncOpen(false); }
-      else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
-        e.preventDefault();
-        searchRef.current?.focus();
-      }
-    };
+    const onKey = e => { if (e.key === 'Escape') { setDrawer(false); setDialog(null); } };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, []);
 
-  const ready = vault.status === 'ready';
+  const settings = {
+    connected: !!token,
+    onSync: () => setDialog('sync'),
+    onQr: () => setDialog('qr'),
+    onModels: () => setDialog('models')
+  };
 
   return (
     <>
-      <a className="skip-link" href="#courses">Skip to courses</a>
-      <div className={`app${hidden ? ' sidebar-hidden' : ''}`}>
+      <a className="skip-link" href="#schedule">Skip to the schedule</a>
+      <div className={`app${hidden ? ' sidebar-hidden' : ''}${library ? ' library-open' : ''}`}>
         <div className={`backdrop${drawer ? ' open' : ''}`} aria-hidden="true" onClick={() => setDrawer(false)} />
-        <Sidebar open={drawer} hidden={hidden} active={active} openTasks={openTasks} onNavigate={() => setDrawer(false)} onHide={hideMenu} />
+        <Sidebar open={drawer} hidden={hidden} active={active} openTasks={openTasks}
+          libraryOpen={!!library} activeCourse={library?.course || null}
+          onNavigate={() => { setDrawer(false); if (library) closeLibrary(); }} onHide={hideMenu}
+          onLibrary={openLibrary} onCourse={openCourse} settings={settings} />
 
-        <main className="main" id="dashboard">
-          <Topbar stuck={stuck} crumb={TITLES[active] || 'Home'} sidebarHidden={hidden} menuOpen={drawer} onMenu={toggleMenu} />
+        <main className="main" id="site">
+          <Topbar stuck={stuck} crumb={TITLES[active] || 'Home'} sidebarHidden={hidden} menuOpen={drawer} onMenu={toggleMenu} onLibrary={openLibrary} />
 
           <Intro />
 
           <div className="content">
             <Schedule syncLabel={vault.label} syncWarn={vault.status === 'error'} />
-            <Planner token={token} onConnect={() => setSyncOpen(true)} onOpenCount={setOpenTasks} />
-
-            <Stats files={vault.files} ready={ready} />
-            <CourseGrid files={vault.files} loaded={ready} onFilter={filterByCourse} onQr={showQr} />
-            <Recent files={vault.files} />
-            <FileExplorer vault={vault} filters={filters} setFilters={setFilters} onPreview={setPreview} searchRef={searchRef} />
-
-            <div className="lower-grid">
-              <Share targetKey={shareKey} onTarget={setShareKey} />
-              <LocalModels />
-            </div>
+            <Planner tasks={tasks} notes={notes} token={token} onConnect={() => setDialog('sync')} />
 
             <aside className="note">
               <strong>Privacy reminder:</strong> This is a public repository. Review files for personal information, private schedules, credentials, or sensitive material before pushing or indexing them.
@@ -124,14 +108,18 @@ export default function App() {
 
             <footer>
               <span>Academic Vault · {TERM_SHORT}</span>
-              <span>File list is rebuilt from the GitHub repository on every update.</span>
+              <span>Course files are read from the GitHub repository.</span>
             </footer>
           </div>
         </main>
+
+        {library && <Library files={vault.files} ready={vault.status === 'ready'} state={library} setState={setLibrary} onClose={closeLibrary} />}
       </div>
       <ScrollUI showTop={showTop} />
-      {syncOpen && <GitHubSync onClose={() => setSyncOpen(false)} onChange={setTokenState} />}
-      {preview && <PreviewModal file={preview} onClose={() => setPreview(null)} />}
+      <QuickNote notes={notes} />
+      {dialog === 'sync' && <GitHubSync onClose={() => setDialog(null)} onChange={setTokenState} />}
+      {dialog === 'qr' && <Modal title="Open on your phone" wide onClose={() => setDialog(null)}><Share targetKey={shareKey} onTarget={setShareKey} /></Modal>}
+      {dialog === 'models' && <Modal title="Local model guide" onClose={() => setDialog(null)}><LocalModels /></Modal>}
     </>
   );
 }
