@@ -1,9 +1,8 @@
 // Tasks and notes, saved in the browser and synced with Planner/Tasks.md and Planner/Notes.md on GitHub.
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { COURSES } from '../config.js';
 import { courseColor } from '../lib/colors.js';
 import { makeId, stamp, todayManila } from '../lib/planner.js';
-import { useSyncedList } from '../hooks/useSyncedList.js';
 import Reveal from './Reveal.jsx';
 import { CloseIcon } from './Icons.jsx';
 
@@ -143,24 +142,18 @@ function Notes({ list }) {
 
 const STATE_LABEL = { ok: 'Synced', syncing: 'Syncing…', local: 'Local only', auth: 'Needs token', error: 'Sync issue', idle: 'Starting…' };
 
-export default function Planner({ token, onConnect, onOpenCount }) {
-  const tasks = useSyncedList('tasks', token);
-  const notes = useSyncedList('notes', token);
+export default function Planner({ tasks, notes, token, onConnect }) {
   const worst = [tasks.status, notes.status].find(s => ['auth', 'error'].includes(s.state))
     || [tasks.status, notes.status].find(s => s.state === 'syncing')
     || (token ? tasks.status : { state: 'local', message: 'Saved in this browser only. Connect GitHub to sync.' });
-
-  // Tell the sidebar how many tasks are open.
-  const open = tasks.items.filter(t => !t.done).length;
-  useEffect(() => { onOpenCount(open); }, [open, onOpenCount]);
 
   return (
     <section id="planner" aria-labelledby="planner-title">
       <Reveal className="section-head">
         <div>
-          <div className="kicker">Planner</div>
-          <h2 id="planner-title">Tasks and notes</h2>
-          <p>Add assignments and notes here. With GitHub connected, they are saved to <code>Planner/</code> in the vault and changes made on GitHub or in Obsidian show up here.</p>
+          <div className="kicker">Notes</div>
+          <h2 id="planner-title">Notes and tasks</h2>
+          <p>Write notes and add assignments here. With GitHub connected, they are saved to <code>Planner/</code> in the vault and changes made on GitHub or in Obsidian show up here.</p>
         </div>
         <div className="sync-box">
           <span className={`sync-pill is-${worst.state}`} title={worst.message}><span className="dot" aria-hidden="true" />{STATE_LABEL[worst.state]}{worst.at ? ` · ${worst.at}` : ''}</span>
@@ -170,8 +163,8 @@ export default function Planner({ token, onConnect, onOpenCount }) {
       </Reveal>
       {worst.state !== 'ok' && worst.state !== 'syncing' && <p className="sync-message" role="status">{worst.message}</p>}
       <div className="planner-grid">
-        <Reveal><Tasks list={tasks} /></Reveal>
-        <Reveal index={1}><Notes list={notes} /></Reveal>
+        <Reveal><Notes list={notes} /></Reveal>
+        <Reveal index={1}><Tasks list={tasks} /></Reveal>
       </div>
     </section>
   );

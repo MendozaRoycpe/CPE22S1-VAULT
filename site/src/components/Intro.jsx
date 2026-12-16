@@ -49,10 +49,10 @@ export default function Intro() {
         <div className="intro-copy">
           <div className="kicker">{SECTION} · {TERM}</div>
           <h1 id="page-title">Academic Vault</h1>
-          <p>Your classes, files, tasks and notes in one place. Scroll to see today’s schedule.</p>
+          <p>Your classes, notes and course files in one place. Scroll to see today’s schedule.</p>
           <div className="intro-actions">
             <a className="btn-primary" href="#schedule">View schedule</a>
-            <a className="btn-glass" href="#planner">Tasks &amp; notes</a>
+            <a className="btn-glass" href="#planner">Notes</a>
           </div>
         </div>
         <a className="scroll-hint" href="#schedule" aria-label="Scroll to the schedule"><span /></a>

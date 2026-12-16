@@ -10,14 +10,14 @@ const EveryQRCode = lazy(() => import('@every-qrcode/react').then(m => ({ defaul
 export const siteUrl = () => `${location.origin}${location.pathname}`.replace(/(index|dashboard)\.html$/, '');
 
 // The library encodes short links only (about 60 bytes). A course link therefore points back to this
-// dashboard with a short "#course=CPE021A" address, which App.jsx turns into a file filter.
+// website with a short "#course=CPE021A" address, which App.jsx turns into a file filter.
 export const courseHash = code => `#course=${code.replace(/\s+/g, '')}`;
 
 export function shareTargets() {
   return [
-    { key: 'site', label: 'This dashboard', url: siteUrl() },
+    { key: 'site', label: 'This website', url: siteUrl() },
     { key: 'repo', label: 'Vault repository on GitHub', url: REPO_URL },
-    ...COURSES.map(c => ({ key: c.code, label: `${c.code} files (opens this dashboard)`, url: `${siteUrl()}${courseHash(c.code)}` }))
+    ...COURSES.map(c => ({ key: c.code, label: `${c.code} files (opens in this website)`, url: `${siteUrl()}${courseHash(c.code)}` }))
   ];
 }
 
@@ -36,7 +36,7 @@ export default function Share({ targetKey, onTarget }) {
   return (
     <Reveal as="section" className="panel share-panel" id="share" aria-labelledby="share-title">
       <h3 id="share-title">Open on your phone</h3>
-      <p className="panel-desc">Scan to open this dashboard or any course folder. Tap the picture to switch between the 3D scene and the scannable code.</p>
+      <p className="panel-desc">Scan to open this website or any course. Tap the picture to switch between the 3D scene and the scannable code.</p>
       <div className="share-body">
         <div className="qr-frame">
           <Suspense fallback={<div className="qr-loading">Loading…</div>}>
