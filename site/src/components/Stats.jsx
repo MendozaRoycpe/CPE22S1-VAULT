@@ -1,4 +1,4 @@
-import { COURSES, LAB_FOLDER } from '../config.js';
+import { COURSES, FOLDERS } from '../config.js';
 import { formatBytes } from '../lib/vault.js';
 import CountUp from './CountUp.jsx';
 import Reveal from './Reveal.jsx';
@@ -6,12 +6,12 @@ import { GridIcon, FileIcon, BookIcon, DbIcon, FolderIcon } from './Icons.jsx';
 
 export default function Stats({ files, ready }) {
   const num = n => (ready ? n : null);
-  const labCount = files.filter(f => f.path.includes(`/${LAB_FOLDER}/`)).length;
+  const labCount = files.filter(f => f.path.includes(`/${FOLDERS.labs}/`)).length;
   const cards = [
     { Icon: GridIcon, value: COURSES.length, label: 'Course folders' },
     { Icon: FileIcon, value: num(files.length), label: 'Tracked files' },
     { Icon: BookIcon, value: num(files.filter(f => f.ext === 'md').length), label: 'Markdown notes' },
-    { Icon: FolderIcon, value: num(labCount), label: 'Lab activity files' },
+    { Icon: FolderIcon, value: num(labCount), label: 'Laboratory files' },
     { Icon: DbIcon, value: ready ? formatBytes(files.reduce((s, f) => s + f.size, 0)) : '…', label: 'Repository size' }
   ];
   return (
