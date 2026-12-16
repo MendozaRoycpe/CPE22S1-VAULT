@@ -34,6 +34,7 @@ The dashboard is a **React** app built with **Vite**. GitHub Actions builds it a
 | [`site/src/effects.css`](site/src/effects.css) | Scroll effects and visual polish: hero, progress bar, reveal-on-scroll, parallax shapes, back-to-top. Turned off for visitors who prefer reduced motion |
 | [`site/public/404.html`](site/public/404.html) | Page shown for unknown addresses |
 | [`.github/workflows/static.yml`](.github/workflows/static.yml) | Installs packages, builds `site/`, adds the file manifest, and deploys to Pages |
+| [`.github/scripts/build_structure.py`](.github/scripts/build_structure.py) | Writes `vault-structure.json`: every course, its six head folders and files, plus instructor, schedule and grading tables. The data source for a rebuilt site (see [`STRUCTURE.md`](STRUCTURE.md)) |
 | [`.github/scripts/build_manifest.py`](.github/scripts/build_manifest.py) | Writes `vault-manifest.json` (every vault file with size and last-commit date) so the site does not depend on GitHub API limits |
 | [`site/legacy/`](site/legacy/) | Earlier single-file versions kept for reference: `dashboard-static.html` (previous dashboard), `ai_studio_code.html` (AI Studio draft), `index-redirect.html` |
 
@@ -46,7 +47,7 @@ The dashboard is a **React** app built with **Vite**. GitHub Actions builds it a
 ```bash
 cd site
 npm install
-npm run manifest   # builds the file list from git
+npm run manifest   # builds the file list and structure from git
 npm run dev        # http://localhost:5173
 npm run build      # production build in site/dist
 ```
@@ -59,16 +60,16 @@ Each row opens the course folder, its Index (syllabus topics, assessments, note 
 
 | Course | Subject | Instructor | Days | Rooms | Open | Contents so far |
 |---|---|---|---|---|---|---|
-| **CPE 011A** | Database Management | Engr. Robin Valenzuela | Wed, Sat | 5218 | [Folder](<CPE 011A - Database Management/>) · [Index](<CPE 011A - Database Management/CPE 011A Index.md>) · [Intro](<CPE 011A - Database Management/CPE 011A Course Introduction.md>) | Syllabus pending |
-| **CPE 013** | Logic Circuits and Design | Engr. Lloyd Aldrin T. Pornobi | Tue, Thu | 5424, 5426 | [Folder](<CPE 013 - Logic Circuits and Design/>) · [Index](<CPE 013 - Logic Circuits and Design/CPE 013 Index.md>) · [Intro](<CPE 013 - Logic Circuits and Design/CPE 013 Course Introduction.md>) | Syllabus, 3 notes, reviewer, 2 lab reports |
-| **CPE 015A** | Optimization Techniques | Engr. Ji Han Gang | Sat | 5310A | [Folder](<CPE 015A - Optimization Techniques/>) · [Index](<CPE 015A - Optimization Techniques/CPE 015A Index.md>) · [Intro](<CPE 015A - Optimization Techniques/CPE 015A Course Introduction.md>) | Syllabus pending |
-| **CPE 021A** | Computer Architecture and Organization | Engr. Leah Belaya | Fri | 3201 | [Folder](<CPE 021A - Computer Architecture and Organization/>) · [Index](<CPE 021A - Computer Architecture and Organization/CPE 021A Index.md>) · [Intro](<CPE 021A - Computer Architecture and Organization/CPE 021A Course Introduction.md>) | Syllabus, 4 notes, lab guide, 1 lab activity |
-| **CPE 111** | IoT and Applications | Engr. Lloyd Aldrin Pornobi | Wed, Fri | 5424, 5426 | [Folder](<CPE 111 - IoT and Applications/>) · [Index](<CPE 111 - IoT and Applications/CPE 111 Index.md>) · [Intro](<CPE 111 - IoT and Applications/CPE 111 Course Introduction.md>) | Syllabus pending, 1 lab activity |
-| **CPE 18A** | Emerging Technologies 1 in CPE | Engr. Ji Han Gang | Wed | 3201 | [Folder](<CPE 18A - Emerging Technologies 1 in CPE/>) · [Index](<CPE 18A - Emerging Technologies 1 in CPE/CPE 18A Index.md>) · [Intro](<CPE 18A - Emerging Technologies 1 in CPE/CPE 18A Course Introduction.md>) | Syllabus, 1 lab activity |
-| **CPE 302** | Computer Networks | Noel Jason Lusung | Sat | 5202, 5206 | [Folder](<CPE 302 - Computer Networks/>) · [Index](<CPE 302 - Computer Networks/CPE 302 Index.md>) · [Intro](<CPE 302 - Computer Networks/CPE 302 Course Introduction.md>) | Syllabus pending, 1 lab activity |
-| **GEC 002** | Reading in Philippine History | Dr. Ernesto Pamo, LPT | Tue, Thu | 5402 | [Folder](<GEC 002 - Reading in Philippine History/>) · [Index](<GEC 002 - Reading in Philippine History/GEC 002 Index.md>) · [Intro](<GEC 002 - Reading in Philippine History/GEC 002 Course Introduction.md>) | Grading notes, syllabus pending |
-| **MATH 020** | Numerical Methods | Jose Grayson Atun | Tue, Thu | 5306 | [Folder](<MATH 020 - Numerical Methods/>) · [Index](<MATH 020 - Numerical Methods/MATH 020 Index.md>) · [Intro](<MATH 020 - Numerical Methods/MATH 020 Course Introduction.md>) | Syllabus pending |
-| **PATHFIT 4** | PathFit 4 | Not yet provided | Fri | 2F | [Folder](<PATHFIT 4 - PathFit 4/>) · [Index](<PATHFIT 4 - PathFit 4/PATHFIT 4 Index.md>) · [Intro](<PATHFIT 4 - PathFit 4/PATHFIT 4 Course Introduction.md>) | Syllabus pending |
+| **CPE 011A** | Database Management | Engr. Robin Valenzuela | Wed, Sat | 5218 | [Folder](<CPE 011A - Database Management/>) · [Index](<CPE 011A - Database Management/Course Intro/CPE 011A Index.md>) · [Intro](<CPE 011A - Database Management/Course Intro/CPE 011A Course Introduction.md>) | Syllabus pending |
+| **CPE 013** | Logic Circuits and Design | Engr. Lloyd Aldrin T. Pornobi | Tue, Thu | 5424, 5426 | [Folder](<CPE 013 - Logic Circuits and Design/>) · [Index](<CPE 013 - Logic Circuits and Design/Course Intro/CPE 013 Index.md>) · [Intro](<CPE 013 - Logic Circuits and Design/Course Intro/CPE 013 Course Introduction.md>) | Syllabus, 3 notes, reviewer, 3 laboratories |
+| **CPE 015A** | Optimization Techniques | Engr. Ji Han Gang | Sat | 5310A | [Folder](<CPE 015A - Optimization Techniques/>) · [Index](<CPE 015A - Optimization Techniques/Course Intro/CPE 015A Index.md>) · [Intro](<CPE 015A - Optimization Techniques/Course Intro/CPE 015A Course Introduction.md>) | Syllabus pending |
+| **CPE 021A** | Computer Architecture and Organization | Engr. Leah Belaya | Fri | 3201 | [Folder](<CPE 021A - Computer Architecture and Organization/>) · [Index](<CPE 021A - Computer Architecture and Organization/Course Intro/CPE 021A Index.md>) · [Intro](<CPE 021A - Computer Architecture and Organization/Course Intro/CPE 021A Course Introduction.md>) | Syllabus, 4 notes, lab guide, 2 laboratories |
+| **CPE 111** | IoT and Applications | Engr. Lloyd Aldrin Pornobi | Wed, Fri | 5424, 5426 | [Folder](<CPE 111 - IoT and Applications/>) · [Index](<CPE 111 - IoT and Applications/Course Intro/CPE 111 Index.md>) · [Intro](<CPE 111 - IoT and Applications/Course Intro/CPE 111 Course Introduction.md>) | Syllabus pending, 2 laboratories |
+| **CPE 18A** | Emerging Technologies 1 in CPE | Engr. Ji Han Gang | Wed | 3201 | [Folder](<CPE 18A - Emerging Technologies 1 in CPE/>) · [Index](<CPE 18A - Emerging Technologies 1 in CPE/Course Intro/CPE 18A Index.md>) · [Intro](<CPE 18A - Emerging Technologies 1 in CPE/Course Intro/CPE 18A Course Introduction.md>) | Syllabus, 2 laboratories |
+| **CPE 302** | Computer Networks | Noel Jason Lusung | Sat | 5202, 5206 | [Folder](<CPE 302 - Computer Networks/>) · [Index](<CPE 302 - Computer Networks/Course Intro/CPE 302 Index.md>) · [Intro](<CPE 302 - Computer Networks/Course Intro/CPE 302 Course Introduction.md>) | Syllabus pending, 4 laboratories |
+| **GEC 002** | Reading in Philippine History | Dr. Ernesto Pamo, LPT | Tue, Thu | 5402 | [Folder](<GEC 002 - Reading in Philippine History/>) · [Index](<GEC 002 - Reading in Philippine History/Course Intro/GEC 002 Index.md>) · [Intro](<GEC 002 - Reading in Philippine History/Course Intro/GEC 002 Course Introduction.md>) | Grading notes, syllabus pending |
+| **MATH 020** | Numerical Methods | Jose Grayson Atun | Tue, Thu | 5306 | [Folder](<MATH 020 - Numerical Methods/>) · [Index](<MATH 020 - Numerical Methods/Course Intro/MATH 020 Index.md>) · [Intro](<MATH 020 - Numerical Methods/Course Intro/MATH 020 Course Introduction.md>) | Syllabus pending |
+| **PATHFIT 4** | PathFit 4 | Not yet provided | Fri | 2F | [Folder](<PATHFIT 4 - PathFit 4/>) · [Index](<PATHFIT 4 - PathFit 4/Course Intro/PATHFIT 4 Index.md>) · [Intro](<PATHFIT 4 - PathFit 4/Course Intro/PATHFIT 4 Course Introduction.md>) | Syllabus pending |
 
 <sub>Contents column is a snapshot as of December 4, 2026. The dashboard always shows the live file list.</sub>
 
@@ -109,24 +110,23 @@ Verify rooms and times against the official schedule.
 
 ## 🗂️ How the vault is organized
 
-Each course has its own folder. Contents vary by course:
+Every course folder has the same six head folders (full rules and the JSON the site reads: [`STRUCTURE.md`](STRUCTURE.md)):
 
-| Item | What to look for |
+| Folder | What goes in it |
 |---|---|
-| `<CODE> Index.md` | Class schedule, course info, syllabus topics and details, assessments, note formats |
-| `<CODE> Course Introduction.md` | Instructor, course overview, policies, open items |
-| `Lecture Notes/` | One note per class, named `YYYY-MM-DD Topic`, with Persons, Dates, and Events |
-| `Reviewers/` | Quiz and exam study materials (PDF or Word copies included) |
-| `Assignments/` | Activities and assignment files |
-| `Quizzes and Exams/` | Assessment-related materials |
-| `Files/` | Slides, handouts, and other course resources |
-| `Lab Activities/` | Lab reports, hands-on activities, and experiment files (CPE courses) |
-| `Planner/` | `Tasks.md` and `Notes.md`, written by the dashboard and editable in Obsidian |
+| `Course Intro/` | `<CODE> Course Introduction.md` (instructor, policies, grading) and `<CODE> Index.md` (class schedule, syllabus topics, assessments, note formats) |
+| `Lectures and Reviewers/` | `Raw/` (slides, handouts), `Finalized/` (one note per class, named `YYYY-MM-DD Topic`, with Persons, Dates, and Events), `Reviewers/` (PDF or Word) |
+| `Seatworks/` | Seatworks, assignments, discussions |
+| `Laboratories/` | One folder per lab: `Laboratory 1`, `Laboratory 2`, ... |
+| `Quiz and Exams/` | Quiz and exam files |
+| `Files/` | Miscellaneous files of any kind |
+
+Outside the course folders: `Planner/` holds `Tasks.md` and `Notes.md`, written by the dashboard and editable in Obsidian.
 
 <details>
 <summary><strong>After every class</strong></summary>
 
-1. Add a note to the course's `Lecture Notes` folder and follow the format in the course Index.
+1. Add the slides to `Lectures and Reviewers/Raw`, then the finished note to `Lectures and Reviewers/Finalized`, following the format in the course Index.
 2. Add new quiz, exam, or submission dates to the Assessments table in the Index.
 
 </details>
@@ -134,8 +134,8 @@ Each course has its own folder. Contents vary by course:
 <details>
 <summary><strong>Before a quiz or exam</strong></summary>
 
-1. Build a reviewer in `Reviewers` from your lecture notes.
-2. Export a PDF or Word copy and keep it in the same folder.
+1. Build a reviewer in `Lectures and Reviewers/Reviewers` from your lecture notes.
+2. Save it as a PDF or Word file in the same folder.
 
 </details>
 

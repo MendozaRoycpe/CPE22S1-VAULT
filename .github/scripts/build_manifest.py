@@ -18,7 +18,8 @@ def git(*args):
     return subprocess.check_output(["git", "-c", "core.quotepath=false", *args], text=True)
 
 
-def main(out_path):
+def collect():
+    """Return [{path, type, size, date}] for every tracked vault file (no dot-paths, no site/)."""
     tracked = [p for p in git("ls-files", "-z").split("\0") if p]
     tracked = [
         p for p in tracked
@@ -35,10 +36,14 @@ def main(out_path):
         elif line and line not in latest:
             latest[line] = current
 
-    tree = [
+    return [
         {"path": p, "type": "blob", "size": os.path.getsize(p), "date": latest.get(p)}
         for p in sorted(tracked)
     ]
+
+
+def main(out_path):
+    tree = collect()
     manifest = {
         "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "commit": git("rev-parse", "HEAD").strip(),

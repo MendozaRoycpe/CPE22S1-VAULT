@@ -10,21 +10,31 @@ export const TERM_SHORT = 'Second Semester, SY 2026–2027';
 export const SECTION = 'CPE21S1';
 
 // One entry per course folder in the repository.
-// `lab: true` means the folder has (or will have) a "Lab Activities" folder.
+// Every course folder has the same six head folders (see FOLDERS and STRUCTURE.md at the repo root).
 export const COURSES = [
-  { code: 'CPE 011A', title: 'Database Management', who: 'Engr. Robin Valenzuela', when: 'Wed, Sat · 5218', folder: 'CPE 011A - Database Management', lab: true },
-  { code: 'CPE 013', title: 'Logic Circuits and Design', who: 'Engr. Lloyd Aldrin T. Pornobi', when: 'Tue, Thu · 5424, 5426', folder: 'CPE 013 - Logic Circuits and Design', lab: true },
-  { code: 'CPE 015A', title: 'Optimization Techniques', who: 'Engr. Ji Han Gang', when: 'Sat · 5310A', folder: 'CPE 015A - Optimization Techniques', lab: true },
-  { code: 'CPE 021A', title: 'Computer Architecture and Organization', who: 'Engr. Leah Belaya', when: 'Fri · 3201', folder: 'CPE 021A - Computer Architecture and Organization', lab: true },
-  { code: 'CPE 111', title: 'IoT and Applications', who: 'Engr. Lloyd Aldrin Pornobi', when: 'Wed, Fri · 5424, 5426', folder: 'CPE 111 - IoT and Applications', lab: true },
-  { code: 'CPE 18A', title: 'Emerging Technologies 1 in CPE', who: 'Engr. Ji Han Gang', when: 'Wed · 3201', folder: 'CPE 18A - Emerging Technologies 1 in CPE', lab: true },
-  { code: 'CPE 302', title: 'Computer Networks', who: 'Noel Jason Lusung', when: 'Sat · 5202, 5206', folder: 'CPE 302 - Computer Networks', lab: true },
-  { code: 'GEC 002', title: 'Reading in Philippine History', who: 'Dr. Ernesto Pamo, LPT', when: 'Tue, Thu · 5402', folder: 'GEC 002 - Reading in Philippine History', lab: false },
-  { code: 'MATH 020', title: 'Numerical Methods', who: 'Jose Grayson Atun', when: 'Tue, Thu · 5306', folder: 'MATH 020 - Numerical Methods', lab: false },
-  { code: 'PATHFIT 4', title: 'PathFit 4', who: 'Instructor not yet provided', when: 'Fri · 2F', folder: 'PATHFIT 4 - PathFit 4', lab: false }
+  { code: 'CPE 011A', title: 'Database Management', who: 'Engr. Robin Valenzuela', when: 'Wed, Sat · 5218', folder: 'CPE 011A - Database Management' },
+  { code: 'CPE 013', title: 'Logic Circuits and Design', who: 'Engr. Lloyd Aldrin T. Pornobi', when: 'Tue, Thu · 5424, 5426', folder: 'CPE 013 - Logic Circuits and Design' },
+  { code: 'CPE 015A', title: 'Optimization Techniques', who: 'Engr. Ji Han Gang', when: 'Sat · 5310A', folder: 'CPE 015A - Optimization Techniques' },
+  { code: 'CPE 021A', title: 'Computer Architecture and Organization', who: 'Engr. Leah Belaya', when: 'Fri · 3201', folder: 'CPE 021A - Computer Architecture and Organization' },
+  { code: 'CPE 111', title: 'IoT and Applications', who: 'Engr. Lloyd Aldrin Pornobi', when: 'Wed, Fri · 5424, 5426', folder: 'CPE 111 - IoT and Applications' },
+  { code: 'CPE 18A', title: 'Emerging Technologies 1 in CPE', who: 'Engr. Ji Han Gang', when: 'Wed · 3201', folder: 'CPE 18A - Emerging Technologies 1 in CPE' },
+  { code: 'CPE 302', title: 'Computer Networks', who: 'Noel Jason Lusung', when: 'Sat · 5202, 5206', folder: 'CPE 302 - Computer Networks' },
+  { code: 'GEC 002', title: 'Reading in Philippine History', who: 'Dr. Ernesto Pamo, LPT', when: 'Tue, Thu · 5402', folder: 'GEC 002 - Reading in Philippine History' },
+  { code: 'MATH 020', title: 'Numerical Methods', who: 'Jose Grayson Atun', when: 'Tue, Thu · 5306', folder: 'MATH 020 - Numerical Methods' },
+  { code: 'PATHFIT 4', title: 'PathFit 4', who: 'Instructor not yet provided', when: 'Fri · 2F', folder: 'PATHFIT 4 - PathFit 4' }
 ];
 
-export const LAB_FOLDER = 'Lab Activities';
+// The six head folders inside every course folder. Keep in sync with .github/scripts/build_structure.py.
+export const FOLDERS = {
+  intro: 'Course Intro',
+  raw: 'Lectures and Reviewers/Raw',
+  finalized: 'Lectures and Reviewers/Finalized',
+  reviewers: 'Lectures and Reviewers/Reviewers',
+  seatworks: 'Seatworks',
+  labs: 'Laboratories',
+  quizzes: 'Quiz and Exams',
+  files: 'Files'
+};
 
 // Weekly timetable, Philippine time: [start, end, course code, room]. Monday has no classes.
 export const SCHEDULE = {

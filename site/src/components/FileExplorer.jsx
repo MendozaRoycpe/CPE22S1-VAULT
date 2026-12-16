@@ -1,5 +1,5 @@
 import { forwardRef, useMemo, useState } from 'react';
-import { REPO_URL, LAB_FOLDER } from '../config.js';
+import { REPO_URL, FOLDERS } from '../config.js';
 import { blobUrl, formatBytes, IMG_EXTS, TEXT_PREVIEW_EXTS } from '../lib/vault.js';
 import { RefreshIcon, SearchIcon } from './Icons.jsx';
 
@@ -41,7 +41,7 @@ const FileExplorer = forwardRef(function FileExplorer({ vault, filters, setFilte
     const q = query.trim().toLowerCase();
     return files.filter(file => {
       if (folder && !file.path.startsWith(`${folder}/`)) return false;
-      if (type === 'lab') { if (!file.path.includes(`/${LAB_FOLDER}/`)) return false; }
+      if (type.startsWith('dir:')) { if (!file.path.includes(`/${type.slice(4)}/`)) return false; }
       else if (type && file.category !== type) return false;
       if (q && !file.path.toLowerCase().includes(q)) return false;
       return true;
@@ -86,7 +86,14 @@ const FileExplorer = forwardRef(function FileExplorer({ vault, filters, setFilte
         <select className="filter-select filter-type" value={type} aria-label="Filter by file type"
           onChange={e => set({ type: e.target.value })}>
           <option value="">All file types</option>
-          <option value="lab">Lab activities</option>
+          <option value={`dir:${FOLDERS.intro}`}>Course intro</option>
+          <option value={`dir:${FOLDERS.raw}`}>Lectures: raw</option>
+          <option value={`dir:${FOLDERS.finalized}`}>Lectures: finalized</option>
+          <option value={`dir:${FOLDERS.reviewers}`}>Reviewers</option>
+          <option value={`dir:${FOLDERS.seatworks}`}>Seatworks</option>
+          <option value={`dir:${FOLDERS.labs}`}>Laboratories</option>
+          <option value={`dir:${FOLDERS.quizzes}`}>Quiz and exams</option>
+          <option value={`dir:${FOLDERS.files}`}>Misc files</option>
           <option value="md">Markdown (.md)</option>
           <option value="doc">Docs &amp; Slides</option>
           <option value="code">Code &amp; Data</option>

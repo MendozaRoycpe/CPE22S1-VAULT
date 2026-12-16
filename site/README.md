@@ -34,12 +34,12 @@ site/
 | Command | Purpose |
 |---|---|
 | `npm install` | Install dependencies |
-| `npm run manifest` | Write `public/vault-manifest.json` from git (run before `dev` or `preview`) |
+| `npm run manifest` | Write `public/vault-manifest.json` and `public/vault-structure.json` from git (run before `dev` or `preview`) |
 | `npm run dev` | Development server with hot reload |
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serve `dist/` locally |
 
-`vault-manifest.json` and `dist/` are not committed. The deploy workflow regenerates both.
+`vault-manifest.json`, `vault-structure.json` and `dist/` are not committed. The deploy workflow regenerates both.
 
 ## Data flow
 
@@ -75,12 +75,12 @@ site/
 | Term shown in the sidebar, intro, and footer | `TERM`, `TERM_SHORT` in `src/config.js` |
 | Add or rename a course | `COURSES` in `src/config.js` (and create the folder in the repo) |
 | Add a class slot | `SCHEDULE` in `src/config.js` (24-hour times, Philippine time) |
-| Show a Labs link on a course | `lab: true` on that course in `COURSES` |
+| Rename a head folder | `FOLDERS` in `site/src/config.js` (and `HEAD_FOLDERS` in `.github/scripts/build_structure.py`) |
 | Colors and spacing | CSS variables at the top of `src/styles.css` |
 
 ## Deployment
 
-`.github/workflows/static.yml` runs on every push to `main`: `npm ci`, `npm run build`, adds the manifest, copies `index.html` to `dashboard.html` (keeps the old link working), and deploys `site/dist`. **Settings → Pages → Source** must be **GitHub Actions**.
+`.github/workflows/static.yml` runs on every push to `main`: `npm ci`, `npm run build`, adds the manifest and `vault-structure.json` (see [`STRUCTURE.md`](../STRUCTURE.md)), copies `index.html` to `dashboard.html` (keeps the old link working), and deploys `site/dist`. **Settings → Pages → Source** must be **GitHub Actions**.
 
 ## Legacy files
 

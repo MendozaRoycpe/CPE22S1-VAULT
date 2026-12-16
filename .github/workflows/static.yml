@@ -54,6 +54,8 @@ jobs:
           set -euo pipefail
           # File list with sizes and last-commit dates, so the dashboard avoids GitHub API rate limits.
           python3 .github/scripts/build_manifest.py site/dist/vault-manifest.json
+          # Courses, the six head folders, files, and course details (professor, grading, time slot).
+          python3 .github/scripts/build_structure.py site/dist/vault-structure.json
           # Keep the older /dashboard.html link working.
           cp site/dist/index.html site/dist/dashboard.html
           # Stop GitHub Pages from running Jekyll on the build output.
@@ -72,6 +74,11 @@ jobs:
           assert m["tree"], "manifest is empty"
           assert not any(t["path"].startswith("site/") for t in m["tree"]), "manifest lists website source"
           print("Manifest OK:", len(m["tree"]), "files, commit", m["commit"][:7])
+          s = json.load(open("site/dist/vault-structure.json", encoding="utf-8"))
+          assert s["courses"], "structure file lists no courses"
+          for w in s["warnings"]:
+              print("::warning::" + w)
+          print("Structure OK:", len(s["courses"]), "courses,", len(s["warnings"]), "warnings")
           PY
 
       - name: Upload site artifact
