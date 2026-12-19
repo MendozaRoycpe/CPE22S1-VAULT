@@ -3,7 +3,7 @@ type: course-intro
 code: CPE 013
 course: Logic Circuits and Design
 section: CPE21S1
-term: First Semester SY 2026-2027
+term: Second Semester SY 2026-2027
 instructor: Lloyd Aldrin T. Pornobi
 date: 2026-11-26
 tags: [course, cpe013, introduction]
@@ -18,7 +18,7 @@ CPE 013 is a Computer Engineering course at the Technological Institute of the P
 | Item | Detail |
 |---|---|
 | Section | CPE21S1 |
-| Term | First Semester SY 2026-2027 |
+| Term | Second Semester SY 2026-2027 |
 | Class meetings | Tuesday 7:30-10:30 AM (Room 5424), Thursday 7:30-10:30 AM (Room 5426) |
 | Adviser | Lloyd Aldrin T. Pornobi |
 | Policy set that applies | Courses with Lecture and Laboratory Components (see section 4) |

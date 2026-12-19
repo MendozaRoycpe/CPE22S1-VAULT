@@ -51,7 +51,7 @@ The deploy workflow runs `.github/scripts/build_structure.py` and publishes the 
       "code": "CPE 013",            "slug": "CPE013",
       "title": "Logic Circuits and Design",
       "folder": "CPE 013 - Logic Circuits and Design",
-      "section": "CPE21S1",         "term": "First Semester SY 2026-2027",
+      "section": "CPE21S1",         "term": "Second Semester SY 2026-2027",
       "instructor": "Engr. Lloyd Aldrin T. Pornobi",  // null if not yet known
       "email": "lloyd.pornobi@tip.edu.ph",             // null if not found
       "schedule": [ { "day": "Tuesday", "time": "7:30-10:30 AM", "room": "5424" } ],

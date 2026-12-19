@@ -3,7 +3,7 @@ type: course-intro
 code: CPE 18A
 course: Emerging Technologies 1 in CPE
 section: CPE21S1
-term: First Semester SY 2026-2027
+term: Second Semester SY 2026-2027
 instructor: Engr. Ji Han Gang
 date: 2026-12-03
 tags: [course, cpe18a, introduction]
@@ -18,7 +18,7 @@ CPE 18A is a course of the Computer Engineering program for section CPE21S1 at t
 | Item | Detail |
 |---|---|
 | Section | CPE21S1 |
-| Term | First Semester SY 2026-2027 |
+| Term | Second Semester SY 2026-2027 |
 | Class meetings | Wednesday 7:30-10:30 AM (Room 3201) |
 
 ## 2. Instructor
@@ -56,7 +56,7 @@ Fundamentals and practical techniques in **data science and computer vision usin
 ## 4. Persons, Dates, and Events
 | Person | Date | What happened |
 |---|---|---|
-| Engr. Ji Han Gang | First Semester SY 2026-2027 | Class instructor for CPE 18A |
+| Engr. Ji Han Gang | Second Semester SY 2026-2027 | Class instructor for CPE 18A |
 
 ## 5. Open Items
 - Grading system: not in the syllabus; ask the instructor

@@ -3,7 +3,7 @@ type: course
 code: CPE 011A
 course: Database Management
 section: CPE21S1
-term: First Semester SY 2026-2027
+term: Second Semester SY 2026-2027
 instructor: Engr. Robin Valenzuela
 tags: [course, cpe011a]
 ---

@@ -3,7 +3,7 @@ type: course-intro
 code: GEC 002
 course: Reading in Philippine History
 section: CPE21S1
-term: First Semester SY 2026-2027
+term: Second Semester SY 2026-2027
 instructor: Dr. Ernesto Pamo, LPT
 date: 2026-11-26
 tags: [course, gec002, introduction]
@@ -17,7 +17,7 @@ Back to [[GEC 002 Index]]
 |---|---|
 | Course | GEC 002 - Reading in Philippine History |
 | Section | CPE21S1 |
-| Term | First Semester SY 2026-2027 |
+| Term | Second Semester SY 2026-2027 |
 | Class meetings | Tuesday and Thursday, 12:00-1:30 PM, Room 5402 |
 | Instructor | Dr. Ernesto Pamo, LPT |
 | Instructor's field | Reading in Philippine History (major) |

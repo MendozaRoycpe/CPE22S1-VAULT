@@ -3,7 +3,7 @@ type: course-intro
 code: CPE 011A
 course: Database Management
 section: CPE21S1
-term: First Semester SY 2026-2027
+term: Second Semester SY 2026-2027
 instructor: Engr. Robin Valenzuela
 date: 2026-12-03
 tags: [course, cpe011a, introduction]
@@ -18,7 +18,7 @@ CPE 011A is a course of the Computer Engineering program for section CPE21S1 at 
 | Item | Detail |
 |---|---|
 | Section | CPE21S1 |
-| Term | First Semester SY 2026-2027 |
+| Term | Second Semester SY 2026-2027 |
 | Class meetings | Wednesday 1:30-4:30 PM (Room 5218); Saturday 7:30-10:30 AM (Room 5218) |
 
 ## 2. Instructor
@@ -34,7 +34,7 @@ Not provided yet. Add the syllabus to [[CPE 011A Index]] when you receive it.
 ## 4. Persons, Dates, and Events
 | Person | Date | What happened |
 |---|---|---|
-| Engr. Robin Valenzuela | First Semester SY 2026-2027 | Class instructor for CPE 011A |
+| Engr. Robin Valenzuela | Second Semester SY 2026-2027 | Class instructor for CPE 011A |
 
 ## 5. Open Items
 - Syllabus and course topics

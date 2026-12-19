@@ -3,7 +3,7 @@ type: course
 code: GEC 002
 course: Reading in Philippine History
 section: CPE21S1
-term: First Semester SY 2026-2027
+term: Second Semester SY 2026-2027
 instructor: Dr. Ernesto Pamo, LPT
 tags: [course, gec002]
 ---

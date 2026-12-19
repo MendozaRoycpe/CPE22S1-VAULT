@@ -3,7 +3,7 @@ type: course
 code: PATHFIT 4
 course: PathFit 4
 section: CPE21S1
-term: First Semester SY 2026-2027
+term: Second Semester SY 2026-2027
 instructor:
 tags: [course, pathfit4]
 ---

@@ -3,7 +3,7 @@ type: course-intro
 code: MATH 020
 course: Numerical Methods
 section: CPE21S1
-term: First Semester SY 2026-2027
+term: Second Semester SY 2026-2027
 instructor: Jose Grayson Atun
 date: 2026-12-03
 tags: [course, math020, introduction]
@@ -18,7 +18,7 @@ MATH 020 is a course of the Computer Engineering program for section CPE21S1 at 
 | Item | Detail |
 |---|---|
 | Section | CPE21S1 |
-| Term | First Semester SY 2026-2027 |
+| Term | Second Semester SY 2026-2027 |
 | Class meetings | Tuesday and Thursday 10:30 AM-12:00 PM (Room 5306) |
 
 ## 2. Instructor
@@ -34,7 +34,7 @@ Not provided yet. Add the syllabus to [[MATH 020 Index]] when you receive it.
 ## 4. Persons, Dates, and Events
 | Person | Date | What happened |
 |---|---|---|
-| Jose Grayson Atun | First Semester SY 2026-2027 | Class instructor for MATH 020 |
+| Jose Grayson Atun | Second Semester SY 2026-2027 | Class instructor for MATH 020 |
 
 ## 5. Open Items
 - Syllabus and course topics

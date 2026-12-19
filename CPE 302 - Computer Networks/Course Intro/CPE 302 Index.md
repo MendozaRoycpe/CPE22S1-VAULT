@@ -3,7 +3,7 @@ type: course
 code: CPE 302
 course: Computer Networks
 section: CPE21S1
-term: First Semester SY 2026-2027
+term: Second Semester SY 2026-2027
 instructor: Noel Jason Lusung
 tags: [course, cpe302]
 ---

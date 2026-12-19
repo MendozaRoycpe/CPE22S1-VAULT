@@ -4,7 +4,7 @@
 
 **Course notes, syllabi, and study files for section CPE21S1**
 
-`SY 2026–2027` · `First Semester` · `10 courses` · `Obsidian-friendly`
+`SY 2026–2027` · `Second Semester` · `10 courses` · `Obsidian-friendly`
 
 ### [🌐 Open the website](https://mendozaroycpe.github.io/CPE22S1-VAULT/)
 
@@ -183,5 +183,5 @@ This repository is public and feeds the GitHub Pages dashboard. Before adding fi
 ---
 
 <div align="center">
-<sub>CPE21S1 · First Semester, SY 2026–2027</sub>
+<sub>CPE21S1 · Second Semester, SY 2026–2027</sub>
 </div>

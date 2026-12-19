@@ -3,7 +3,7 @@ type: course
 code: CPE 021A
 course: Computer Architecture and Organization
 section: CPE21S1
-term: First Semester SY 2026-2027
+term: Second Semester SY 2026-2027
 instructor: Engr. Leah Belaya
 tags: [course, cpe021a]
 ---
