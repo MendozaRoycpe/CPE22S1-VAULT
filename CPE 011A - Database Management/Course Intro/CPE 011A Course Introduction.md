@@ -25,12 +25,10 @@ CPE 011A is a course of the Computer Engineering program for section CPE21S1 at 
 | Prerequisite | CPE 009 Object Oriented Programming |
 | Co-requisite | None |
 | Classification | Required |
-| Syllabus file | [[CPE 011 Syllabus (SY 2022-2023 edition).pdf]] |
+| Syllabus file | [[CPE 011 Syllabus (SY 2022-2023 edition).pdf]] (same syllabus used in SY 2026-2027) |
 
-> [!warning] Discrepancies to confirm
-> - The syllabus names **Engr. Jonathan V. Taylar** as instructor. This vault lists **Engr. Robin Valenzuela**.
-> - The syllabus box says it takes effect **1st Sem SY 2022-2023**. It is the only syllabus received so far.
-> - The syllabus code is CPE 011. The class schedule says CPE 011A.
+> [!note] Syllabus edition
+> Confirmed by the student on 2026-12-22: the class instructor is **Engr. Robin Valenzuela**, and the class uses this same syllabus in SY 2026-2027. The syllabus text still shows Engr. Jonathan V. Taylar as its preparer and a 1st Sem SY 2022-2023 effectivity date, because it was not reissued. The syllabus code is CPE 011; the class schedule says CPE 011A.
 
 ## 2. Instructor
 | Field | Detail |
@@ -64,7 +62,7 @@ Weekly topics are in [[CPE 011A Index]].
 ## 4. Persons, Dates, and Events
 | Person | Date | What happened |
 |---|---|---|
-| Engr. Robin Valenzuela | Second Semester SY 2026-2027 | Class instructor for CPE 011A |
+| Engr. Robin Valenzuela | Second Semester SY 2026-2027 | Class instructor for CPE 011A (confirmed by the student) |
 | Engr. Jonathan V. Taylar | Syllabus effective 1st Sem SY 2022-2023 | Prepared the CPE 011 syllabus; author of the Module 1 slides |
 | Engr. Maria Cecilia A. Venal | Syllabus effective 1st Sem SY 2022-2023 | Department Chair who noted the syllabus |
 | Dr. Jesusa N. Padilla / Dr. Cynthia C. Llanes | Syllabus effective 1st Sem SY 2022-2023 | Dean / VPAA who approved the syllabus to take effect |
@@ -115,9 +113,8 @@ The text does not define the abbreviations. The usual reading, to confirm with t
 The Final period carries two-thirds of the final grade.
 
 ## 6. Open Items
-- Confirm the instructor (Valenzuela or Taylar) and ask for the current-term syllabus
 - Attendance and other course policies
 - Consultation hours and contact details
 
 > [!note] Source
-> Built on December 22, 2026 from the CPE 011 syllabus (SY 2022-2023 edition) and the grading text you provided, plus the class schedule and instructor list in this vault.
+> Built on December 22, 2026 from the CPE 011 syllabus (SY 2022-2023 edition, reused in SY 2026-2027) and the grading text you provided, plus the class schedule and instructor list in this vault.
