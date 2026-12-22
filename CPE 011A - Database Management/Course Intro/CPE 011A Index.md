@@ -52,10 +52,8 @@ Source: CPE 011 syllabus (TIP-VPAA-001, revision 2016 Oct 28), approved to take 
 | 17 | Module 15: Database Administration Tools | Not started | |
 | 18 | Final Exam (theoretical and practical) and project presentation | Not started | |
 
-> [!warning] Discrepancies to confirm
-> - The syllabus names Engr. Jonathan V. Taylar as instructor; this vault lists Engr. Robin Valenzuela
-> - The syllabus is the SY 2022-2023 edition
-> - The syllabus code is CPE 011; the schedule says CPE 011A
+> [!note] Syllabus edition
+> Instructor Engr. Robin Valenzuela uses this same syllabus in SY 2026-2027 (confirmed by the student). The syllabus file is labeled SY 2022-2023 and code CPE 011; the schedule says CPE 011A.
 
 ## Syllabus Details
 - Credits: 2 units laboratory. Contact hours: 6 hours laboratory. Classification: Required
