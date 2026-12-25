@@ -61,9 +61,9 @@ Source: CPE 018 syllabus. Status is updated as classes happen.
 > [!warning] AI use policy
 > AI tools may be used in this course only with the instructor's prior approval, and any approved use must be fully disclosed in the submission.
 
-> [!warning] Discrepancies to confirm
+> [!note] Syllabus notes
 > - The syllabus says "CPE 018"; your schedule says "CPE 18A"
-> - The syllabus has no week numbers or grading information; ask the instructor
+> - The syllabus has no week numbers or grading information
 > - It lists only 1 unit of laboratory (3 hours), while your Wednesday block is 3 hours
 
 ## Assessments

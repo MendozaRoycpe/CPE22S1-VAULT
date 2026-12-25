@@ -51,12 +51,13 @@ Placement of the lessons under each topic is my reading of the materials. Confir
 - Supplemental: Irvine (2019) *Assembly Language for x86 Processors*, 8th ed.; Warford (2017) *Computer Systems*, 5th ed.; Shiva (2014) *Computer Organization, Design, and Architecture*, 5th ed.; Clements (2014) *Computer Organization and Architecture: Themes and Variations*
 - Lesson reading also uses Stallings, *Computer Organization and Architecture* (Chapter 1 PDF is the 10th edition; the slides cite the 8th)
 
-> [!warning] Discrepancies to confirm
+> [!note] Syllabus notes
+> - Per the student, the syllabus is the current one even though its name, year and instructor are not updated; the class instructor is Engr. Leah Belaya
 > - The syllabus says "CPE 021"; your schedule says "CPE 021A"
 > - Contact hours read "9 hours lecture, 9 hours laboratory"; the credits (3 lecture, 1 laboratory) suggest 3 and 3. Your Friday class is one 3-hour block
 > - The syllabus lists Weeks 1-2, 3-4 and 5-6 as periods, although the CPE 013 syllabus uses Weeks 1-6, 7-12 and 13-18
-> - The syllabus has no grading information; ask the instructor
-> - The syllabus names Engr. Roman M. Richard as instructor, but the instructor for CPE22S1 is Engr. Leah Belaya. Roman M. Richard is also named as CpE Program Chair in the CPE 013 syllabus
+> - The syllabus has no grading information
+> - Engr. Roman M. Richard (named on the syllabus) is also the CpE Program Chair in the CPE 013 syllabus
 
 ## Assessments
 | Date | Type | Coverage | Score | Note |

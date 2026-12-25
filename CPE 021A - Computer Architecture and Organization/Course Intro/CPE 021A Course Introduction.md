@@ -54,7 +54,7 @@ The course studies how computer technology evolved and how that shaped computer 
 | Person | Date | What happened |
 |---|---|---|
 | Engr. Leah Belaya | Second Semester SY 2026-2027 | Class instructor for CPE 021A |
-| Engr. Roman M. Richard | To be confirmed | Named as instructor on the syllabus; prepared the DEBUG overview |
+| Engr. Roman M. Richard | Syllabus edition not dated | Name on the syllabus (not updated); prepared the DEBUG overview |
 | John von Neumann | 1945-1946 | Stored-program idea and the IAS computer, studied in [[2026-12-03 Computer History and the IAS Computer]] |
 
 ## 5. Open Items

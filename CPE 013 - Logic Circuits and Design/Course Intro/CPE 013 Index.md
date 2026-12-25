@@ -60,8 +60,8 @@ The number system lessons are filed under Introduction to Digital System. Confir
 - Supplemental: Bolt (2023); Tokheim and Hoppe (2022), 9th ed.; 3G E-learning (2023), 2nd ed.
 - Program Chair: Dr. Roman M. Richard. DCEA: Dr. Marianne L. Yumul. AVPAA: Dr. Felizardo C. Reyes Jr.
 
-> [!warning] Discrepancies to confirm
-> - The syllabus file name says SY 2025-2026, but its approval box says it takes effect 1st Sem SY 2026-2027
+> [!note] Syllabus notes
+> - Per the student, syllabus files are the current ones even when the file name or year is old
 > - The Number System Conversion slides are titled "CPE 004 Logic Circuits and Switching Theory", not CPE 013
 > - The syllabus has no grading information; grading is in [[CPE 013 Course Introduction]]
 
