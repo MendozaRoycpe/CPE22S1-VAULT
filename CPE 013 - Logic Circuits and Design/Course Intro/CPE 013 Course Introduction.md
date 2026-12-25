@@ -21,6 +21,7 @@ CPE 013 is a Computer Engineering course at the Technological Institute of the P
 | Term | Second Semester SY 2026-2027 |
 | Class meetings | Tuesday 7:30-10:30 AM (Room 5424), Thursday 7:30-10:30 AM (Room 5426) |
 | Adviser | Lloyd Aldrin T. Pornobi |
+| Syllabus file | [[CPE 013 Syllabus.pdf]] (TIP-ACAD-001, revision 1/2026 Mar 12) |
 | Policy set that applies | Courses with Lecture and Laboratory Components (see section 4) |
 
 > [!note] Confirm the course type
@@ -150,7 +151,7 @@ Submitted work must be original, properly documented, and done as instructed. Th
 
 ## 12. Action Checklist
 - [ ] Confirm with the adviser whether CPE 013 is lecture-only or lecture and laboratory
-- [ ] Get the syllabus and rubrics through the official channels
+- [x] Syllabus filed ([[CPE 013 Syllabus.pdf]]); rubrics still to get through the official channels
 - [ ] Ask the adviser to define PE, CSP, ME, CSM, FE, CSF
 - [ ] Record the consultation hours, mode, and office once announced
 - [ ] Compute your absence limit from the total number of class periods

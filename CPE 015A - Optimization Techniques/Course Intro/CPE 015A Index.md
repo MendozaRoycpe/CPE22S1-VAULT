@@ -25,16 +25,35 @@ tags: [course, cpe015a]
 Python (NumPy, SciPy) and C++ for checking solutions.
 
 ## Syllabus Topics
-Copy these from the official syllabus. Add rows as needed.
+Source: CPE 015A syllabus (TIP-ACAD-001, revision 1/2026 Mar 12; approved to take effect 1st Sem SY 2026-2027). Status is updated as classes happen.
 
-| Week | Topic | Status | Note |
+| Period | Topic | Status | Note |
 |---|---|---|---|
-| 1 | | Not started | |
-| 2 | | Not started | |
-| 3 | | Not started | |
-| 4 | | Not started | |
-| 5 | | Not started | |
-| 6 | | Not started | |
+| Prelim | Introduction: TIP Vision and Mission; Graduate Attributes; PEO/SO; Course Objectives; Course Policies | Not started | |
+| Prelim | Introduction to Optimization Techniques: origin and development, approach and methodology, application areas | Not started | |
+| Prelim | Linear programming problem formulation: definition and characteristics of LP, formulation of LP problems, properties of radicals (as written in the syllabus) | Not started | |
+| Midterm | Linear programming solution: graphical solution; simplex method (Big-M and Two-Phase); special cases (degeneracy, infeasibility, alternative optima, unbounded solution); matrix approach; duality and sensitivity analysis | Not started | |
+| Midterm | Special types of LP models: transportation, transshipment, assignment | Not started | |
+| Final | Network models: definitions; shortest route; minimal spanning tree; maximal flow | Not started | |
+| Final | Integer linear programming: concepts, formulation of ILP problems, solution approaches | Not started | |
+
+## Syllabus Details
+- Credits: 3 units lecture
+- Contact hours (syllabus): 3 hours lecture
+- Prerequisites: MATH 019A Linear Algebra with MATLab; MATH 020 Discrete Mathematics
+- Co-requisite: None
+- Classification: Required
+- Textbook: Camm, J. D. and six others (2023). *An Introduction to Management Science: Quantitative Approaches to Decision Making*, 16th ed. Cengage Learning
+- Description and outcomes: see [[CPE 015A Course Introduction]]
+- Syllabus file: [[CPE 015A Syllabus.pdf]]
+- Program Chair: Dr. Roman M. Richard. DCEA: Dr. Marianne L. Yumul. AVPAA: Dr. Felizardo C. Reyes Jr.
+
+> [!warning] AI use policy
+> Students shall not use AI tools for any graded requirement or academic submission unless the instructor specifically authorizes it.
+
+> [!note] Syllabus notes
+> - Per the student, the syllabus is the current one even if its file name or year is old. The syllabus lists only 'Faculty Member, Computer Engineering' as instructor.
+> - The syllabus has no week numbers or grading information
 
 ## Assessments
 | Date | Type | Coverage | Score | Note |
