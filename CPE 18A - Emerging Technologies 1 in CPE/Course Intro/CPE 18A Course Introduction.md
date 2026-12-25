@@ -36,6 +36,7 @@ Fundamentals and practical techniques in **data science and computer vision usin
 | Credits | 1 unit laboratory (3 hours per week) |
 | Classification | Required |
 | Prerequisite | 3rd year standing |
+| Syllabus file | [[CPE 018 Syllabus.pdf]] (TIP-ACAD-001, revision 0/2025 May 20; effective 1st Sem SY 2026-2027) |
 | Textbook | Davies, E. R. (ed.) (2022). *Advanced Methods and Deep Learning in Computer Vision*. Elsevier |
 
 **Course outcomes**

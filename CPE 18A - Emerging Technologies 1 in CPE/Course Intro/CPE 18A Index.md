@@ -56,6 +56,7 @@ Source: CPE 018 syllabus. Status is updated as classes happen.
 - Course objective: design, implement and evaluate basic data science and computer vision solutions in Python; contributes to SDG 9 (Industry, Innovation, and Infrastructure)
 - Course outcomes: (1) develop a machine learning model in IBM Watson Studio, considering AI ethics; (2) develop computer vision pipelines for specified computer engineering scenarios; (3) evaluate data science and computer vision solutions for accuracy, robustness, computational efficiency and ethical implications, and justify improvements through a Final Project Defense
 - Textbook: Davies, E. R. (ed.) (2022). *Advanced Methods and Deep Learning in Computer Vision*. Elsevier
+- Syllabus file: [[CPE 018 Syllabus.pdf]]
 - Supplemental: Kumar (2024) *Data Warehouse and Data Mining*; Chatterjee (ed.) (2024) *Machine Learning Applications: From Computer Vision to Robotics*; Narayan (2024) *Big Data Analytics*; Carter (2024) *Advances in Computer Vision and Information Technology*; Vora and Bhatia (2023) *Python Machine Learning Projects*; Levner (2026) *Modern Approaches to Stereo Vision*; Cisco Networking Academy (netacad.com)
 
 > [!warning] AI use policy

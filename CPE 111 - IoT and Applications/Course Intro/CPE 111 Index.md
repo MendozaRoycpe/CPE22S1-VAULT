@@ -26,16 +26,39 @@ tags: [course, cpe111]
 Embedded C/C++ (Arduino-style), Python, serial and sensor protocols.
 
 ## Syllabus Topics
-Copy these from the official syllabus. Add rows as needed.
+Source: CPE 111 syllabus (TIP-ACAD-001, revision 0/2025 May 20; approved to take effect 1st Sem SY 2025-2026). Status is updated as classes happen.
 
-| Week | Topic | Status | Note |
+| Period | Topic | Status | Note |
 |---|---|---|---|
-| 1 | | Not started | |
-| 2 | | Not started | |
-| 3 | | Not started | |
-| 4 | | Not started | |
-| 5 | | Not started | |
-| 6 | | Not started | |
+| Prelim | Introduction: TIP Vision and Mission; Graduate Attributes; PEO/SO; Course Objectives; Course Policies | Not started | |
+| Prelim | Overview of IoT | Not started | |
+| Prelim | IoT Architecture: Layered Perspective | Not started | |
+| Prelim | Smart Computing | Not started | |
+| Prelim | IoT Design: Issues and Challenges | Not started | |
+| Midterm | Application Development Phases | Not started | |
+| Midterm | Wireless Technology for IoT | Not started | |
+| Midterm | Protocol Stack | Not started | |
+| Midterm | Electronic Platforms | Not started | |
+| Final | Introduction to IoT-Cloud Convergence; Opportunities and Challenges | Not started | |
+| Final | Architecture for Convergence; Data Offloading and Computation | Not started | |
+| Final | Dynamic Resource Provisioning; Security Aspects in IoT Convergence | Not started | |
+| Final | IoT-Cloud Convergence: Test Beds and Technologies | Not started | |
+| Final | Final Presentation: IoT-Based Real-World Solution | Not started | |
+
+## Syllabus Details
+- Credits: 3 units (2 lecture, 1 laboratory)
+- Contact hours (syllabus): 2 hours lecture, 3 hours laboratory
+- Prerequisite: None
+- Co-requisite: CPE 013 Logic Circuits and Design
+- Classification: Elective
+- Textbook: Mahalle, P. N., Nancy, A. P., Shinde, G. R. and Deshpande, A. V. (2022). *The Convergence of Internet of Things and Cloud for Smart Computing*. CRC Press
+- Description and outcomes: see [[CPE 111 Course Introduction]]
+- Syllabus file: [[CPE 111 Syllabus.pdf]]
+- Program Chair: Engr. Roman M. Richard. Dean: Dr. Marianne L. Yumul. AVPAA: Dr. Enrique D. Festijo
+
+> [!note] Syllabus notes
+> - Per the student, the syllabus is the current one even if its file name or year is old. The syllabus names Engr. Lloyd Aldrin T. Pornobi as instructor.
+> - The syllabus has no week numbers or grading information
 
 ## Assessments
 | Date | Type | Coverage | Score | Note |

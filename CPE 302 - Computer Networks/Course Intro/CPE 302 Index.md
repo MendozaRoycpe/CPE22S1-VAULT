@@ -26,16 +26,33 @@ tags: [course, cpe302]
 Cisco IOS CLI, Linux shell, Python for scripting, subnetting.
 
 ## Syllabus Topics
-Copy these from the official syllabus. Add rows as needed.
+Source: CPE 302 syllabus (approved to take effect 1st Sem SY 2025-2026). Status is updated as classes happen.
 
-| Week | Topic | Status | Note |
+| Period | Topic | Status | Note |
 |---|---|---|---|
-| 1 | | Not started | |
-| 2 | | Not started | |
-| 3 | | Not started | |
-| 4 | | Not started | |
-| 5 | | Not started | |
-| 6 | | Not started | |
+| Prelim | Introduction: TIP Vision and Mission; Graduate Attributes; PEO/SO; Course Objectives; Course Policies | Not started | |
+| Prelim | Basic Network Connectivity and Communications | Not started | |
+| Prelim | Ethernet Concepts | Not started | |
+| Midterm | Communicating Between Networks | Not started | |
+| Midterm | IP Addressing | Not started | |
+| Final | Network Application Communications | Not started | |
+| Final | Building and Securing a Small Network | Not started | |
+| Final | Presentation of Case Study | Not started | |
+
+## Syllabus Details
+- Syllabus course name: Computer Networks 1
+- Credits: 3 units (2 lecture, 1 laboratory)
+- Contact hours (syllabus): 2 hours lecture, 3 hours laboratory
+- Prerequisite: 2nd year standing
+- Co-requisite: None
+- Classification: Required
+- Textbook: Cisco Networking Academy (netacad.com); Advin, K. (2022). *Data Communications and Computer Networks*. ED-Tech Press
+- Description and outcomes: see [[CPE 302 Course Introduction]]
+- Program Chair: Engr. Roman M. Richard. Dean: Dr. Marianne L. Yumul. AVPAA: Dr. Enrique D. Festijo
+
+> [!note] Syllabus notes
+> - Per the student, the syllabus is the current one even if its file name or year is old. The syllabus text names Engr. Verlyn V. Nojor as instructor (name not updated).
+> - The syllabus has no week numbers or grading information
 
 ## Assessments
 | Date | Type | Coverage | Score | Note |

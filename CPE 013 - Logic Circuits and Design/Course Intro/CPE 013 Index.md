@@ -58,6 +58,7 @@ The number system lessons are filed under Introduction to Digital System. Confir
 - Textbook: Klima, R. (2024). *An Understanding of Logic Design*. ED-Tech Press
 - Also listed: Gosh (2023) *Digital Architecture Engineering*; Gupta (2021) *Digital System Design*; Timberlake (2022) *Digital Electronics: A Practical Approach*
 - Supplemental: Bolt (2023); Tokheim and Hoppe (2022), 9th ed.; 3G E-learning (2023), 2nd ed.
+- Syllabus file: [[CPE 013 Syllabus.pdf]]
 - Program Chair: Dr. Roman M. Richard. DCEA: Dr. Marianne L. Yumul. AVPAA: Dr. Felizardo C. Reyes Jr.
 
 > [!warning] Discrepancies to confirm
