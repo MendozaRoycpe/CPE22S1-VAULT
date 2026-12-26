@@ -1,0 +1,15 @@
+8086 LAB COMMANDS (type at the DOSBox prompt)
+LAB             go to C:\COMPORG, your work folder
+NEW name [com]  new name.asm from the EXE starter (com = COM starter)
+ASM name [r]    TASM /zi + TLINK /v -> name.EXE; r = run after build
+MKCOM name [r]  TASM + TLINK /t -> name.COM (.MODEL TINY, ORG 100h)
+DBG [file]      DEBUG in C:\COMPORG, optionally loading a file
+DSCRIPT file    feed a text file of DEBUG commands to DEBUG
+TDBG name       open name.EXE in Turbo Debugger
+CLEAN / CHECK   delete .OBJ .MAP .LST here / test the tools
+DEBUG commands (numbers are hex)
+ ?  help   Q  quit   R  registers (R AX, R CX, R F)   D [range]  dump
+ E addr [bytes]  enter   A [addr]  assemble   U [range]  unassemble
+ G [=a] [b]  go   T [=a] [n]  trace   H a b  sum/difference
+ N path  name file   W  write file (set CX = size first)
+Save a .COM: N C:\COMPORG\Prog1.com , R CX (set size) , W
