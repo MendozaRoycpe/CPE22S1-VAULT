@@ -1,0 +1,6 @@
+# keep DOS files byte-for-byte (CRLF) so DOSBox can run them
+8086/*.BAT -text
+8086/*.bat -text
+8086/*.TXT -text
+8086/*.ASM -text
+8086/*.conf -text

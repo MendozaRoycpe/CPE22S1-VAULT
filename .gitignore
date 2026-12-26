@@ -1,3 +1,7 @@
 .obsidian/
 .trash/
 __pycache__/
+# build output from the 8086 lab folder
+8086/COMPORG/*.[oO][bB][jJ]
+8086/COMPORG/*.[mM][aA][pP]
+8086/COMPORG/*.[lL][sS][tT]

@@ -1,0 +1,21 @@
+a 100
+mov ah,02
+mov dl,49
+int 21
+mov dl,20
+int 21
+mov dl,03
+int 21
+mov dl,20
+int 21
+mov dl,54
+int 21
+mov dl,49
+int 21
+mov dl,50
+int 21
+int 20
+
+g 11e
+u 100 11e
+q

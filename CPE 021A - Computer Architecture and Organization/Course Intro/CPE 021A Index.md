@@ -22,7 +22,7 @@ tags: [course, cpe021a]
 - Grading breakdown:
 
 ## Languages and Tools
-x86 (8086) assembly with TASM, DOSBox and DEBUG; Tinkercad and CircuitVerse for simulation. See [[2026-12-03 Laboratory Setup and DEBUG Guide]].
+x86 (8086) assembly with TASM, DOSBox and DEBUG; Tinkercad and CircuitVerse for simulation. See [[2026-12-03 Laboratory Setup and DEBUG Guide]]. One-click launcher and short commands: [[8086 Toolkit Guide]].
 
 ## Syllabus Topics
 Source: CPE 021 syllabus (the syllabus lists Engr. Roman M. Richard as instructor; the class instructor is Engr. Leah Belaya). Status is updated as classes happen.
