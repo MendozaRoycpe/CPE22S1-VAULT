@@ -99,7 +99,7 @@ export default function App() {
         <main className="main" id="site">
           <Topbar stuck={stuck} crumb={TITLES[active] || 'Home'} sidebarHidden={hidden} menuOpen={drawer} onMenu={toggleMenu} onLibrary={openLibrary} />
 
-          {mode === 'tree' ? <TreeSite onFail={() => setMode('flat')} /> : <Intro />}
+          {mode === 'tree' ? <TreeSite tasks={tasks} notes={notes} token={token} onConnect={() => setDialog('sync')} onFail={() => setMode('flat')} /> : <Intro />}
 
           <div className="content">
             {mode === 'flat' && <Schedule syncLabel={vault.label} syncWarn={vault.status === 'error'} />}

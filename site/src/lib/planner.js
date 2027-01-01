@@ -105,3 +105,11 @@ export function merge3(base, local, remote) {
   }
   return out;
 }
+
+// One status for the sync pill, shared by the flat Planner and the trunk panel.
+export function syncSummary(tasksStatus, notesStatus, token) {
+  const both = [tasksStatus, notesStatus];
+  return both.find(s => ['auth', 'error'].includes(s.state))
+    || both.find(s => s.state === 'syncing')
+    || (token ? tasksStatus : { state: 'local', message: 'Saved in this browser only. Connect GitHub to sync.' });
+}
