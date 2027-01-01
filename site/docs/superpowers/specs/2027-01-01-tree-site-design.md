@@ -11,7 +11,7 @@ Narberal wants the site to feel like a place he moves through, not a page he scr
 - Trunk: open tasks and recent notes, readable as normal text panels; adding and ticking tasks and adding notes still works and still syncs to GitHub.
 - Roots: one root per course (10). Selecting a course grows six folder branches (Course Intro, Lectures and Reviewers, Seatworks, Laboratories, Quiz and Exams, Files). Each folder shows a preview and an open link to the existing in-site file reader.
 - Branches and leaves come from real data (courses, timetable, file list, planner), so they change when the repository changes.
-- Works on any browser with WebGL 2 (WebGL 1 if simple); lighter scene on phones.
+- Works on any browser with WebGL 2 (current three.js no longer supports WebGL 1); lighter scene on phones.
 - Keep the side menu (course list, file cabinet, settings), accent color, quick-note button, GitHub sync, phone QR (in Settings) and deep link `#course=CPE021A`.
 
 ## Non-goals
@@ -29,7 +29,7 @@ Narberal wants the site to feel like a place he moves through, not a page he scr
 ## Constraints
 - Site stack: Vite, React 19, current dark glass styling, accent color variables (`--orange`, `--accent-rgb`).
 - Hosted on GitHub Pages (relative asset paths, `base: './'`).
-- Data available at load: vault file list with folders and dates, per-course info (`vault-structure.json`), timetable and courses in `site/src/config.js`, planner tasks and notes (synced list hook).
+- Data available at load: vault file list with folders and dates, timetable and courses in `site/src/config.js`, planner tasks and notes (synced list hook).
 - Workspace test browser has software WebGL 2 but no WebGPU; verification is by screenshots at set scroll positions.
 - The repo root must show only courses, so docs live under `site/`.
 
@@ -47,6 +47,9 @@ Fallback kept: the current flat page for no-WebGL and reduced-motion visitors.
 - The tree-to-QR morph is dropped; the phone QR stays in Settings.
 
 ## Left to the builder (my calls, not his)
+- Data source: keep deriving everything from the course list, timetable and the vault file list the site already loads. `vault-structure.json` is published but the site does not fetch it today; add a small fetch only if a needed field (instructor email, grading) is missing.
+- Empty folders: show the folder branch with a "nothing here yet" leaf, so the structure looks the same for every course.
+- Side-menu course clicks and the `#course=` link: fly the camera to that root and open the course.
 - Tree geometry and look: procedural trunk and branch curves, leaf shapes, root layout, lighting, colors tied to course colors and the accent.
 - Scroll mapping: camera path length, easing, section boundaries, and "snap to section" behaviour.
 - Leaf content and size: schedule leaves show code, time and room; now/next highlighting from the existing clock hook.
