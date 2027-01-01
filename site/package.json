@@ -8,17 +8,20 @@
     "dev": "vite",
     "manifest": "cd .. && python3 .github/scripts/build_manifest.py site/public/vault-manifest.json && python3 .github/scripts/build_structure.py site/public/vault-structure.json",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "dependencies": {
     "@every-qrcode/react": "^0.1.2",
     "dompurify": "^3.2.6",
     "marked": "^16.4.1",
     "react": "^19.1.1",
-    "react-dom": "^19.1.1"
+    "react-dom": "^19.1.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^5.0.4",
-    "vite": "^7.1.9"
+    "vite": "^7.1.9",
+    "vitest": "^5.1.2"
   }
 }

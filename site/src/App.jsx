@@ -9,6 +9,8 @@ import Sidebar, { SECTIONS } from './components/Sidebar.jsx';
 import Topbar from './components/Topbar.jsx';
 import ScrollUI from './components/ScrollUI.jsx';
 import Intro from './components/Intro.jsx';
+import TreeSite from './components/tree/TreeSite.jsx';
+import { treeMode } from './lib/webgl.js';
 import Schedule from './components/Schedule.jsx';
 import Planner from './components/Planner.jsx';
 import QuickNote from './components/QuickNote.jsx';
@@ -27,6 +29,7 @@ const storeHidden = hidden => { try { localStorage.setItem('vault-sidebar', hidd
 
 export default function App() {
   const vault = useVault();
+  const [mode, setMode] = useState(treeMode);
   const [library, setLibrary] = useState(null); // null = closed, else { course, head, file }
   const [drawer, setDrawer] = useState(false);
   const [hidden, setHidden] = useState(readHidden);
@@ -96,11 +99,11 @@ export default function App() {
         <main className="main" id="site">
           <Topbar stuck={stuck} crumb={TITLES[active] || 'Home'} sidebarHidden={hidden} menuOpen={drawer} onMenu={toggleMenu} onLibrary={openLibrary} />
 
-          <Intro />
+          {mode === 'tree' ? <TreeSite onFail={() => setMode('flat')} /> : <Intro />}
 
           <div className="content">
-            <Schedule syncLabel={vault.label} syncWarn={vault.status === 'error'} />
-            <Planner tasks={tasks} notes={notes} token={token} onConnect={() => setDialog('sync')} />
+            {mode === 'flat' && <Schedule syncLabel={vault.label} syncWarn={vault.status === 'error'} />}
+            {mode === 'flat' && <Planner tasks={tasks} notes={notes} token={token} onConnect={() => setDialog('sync')} />}
 
             <aside className="note">
               <strong>Privacy reminder:</strong> This is a public repository. Review files for personal information, private schedules, credentials, or sensitive material before pushing or indexing them.

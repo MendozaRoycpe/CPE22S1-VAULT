@@ -77,6 +77,16 @@ site/
 
 `components/Intro.jsx` is a 240vh section with a pinned 100vh stage. A scroll listener writes `--intro` (0 to 1) on the section; CSS in `now-ui.css` scales, moves, and fades the tree and the title from that value. At about 42% the component switches the Every QR Code scene from `model` (tree) to `qr`, which plays the library's own morph, and switching back reverses it. Without WebGPU (or with reduced motion, or if the renderer fails) a CSS fallback is shown instead.
 
+## Tree mode (3D descent) and the flat fallback
+
+`App.jsx` picks a mode once at load with `lib/webgl.js` `treeMode()`: `'tree'` when WebGL 2 is available and the visitor has not asked for reduced motion, otherwise `'flat'` (the older page: `Intro`, `Schedule`, `Planner`). If the 3D scene throws while starting, `TreeSite` calls `onFail` and the page drops to flat.
+
+In tree mode `components/tree/TreeSite.jsx` is a 700vh section (500vh on phones) with a sticky stage. Scroll progress `p` (0 to 1) is written to a ref and drives one camera path (`lib/descent.js`): canopy 0 to 0.3, trunk 0.3 to 0.62, roots 0.62 to 1. `TreeCanvas.jsx` owns the WebGL canvas and the single render loop; it creates a fresh canvas per mount and disposes the renderer on unmount. `scene.js` builds the tree procedurally from `lib/treeLayout.js` (seeded, so the tree is the same every visit) and loads `three` lazily, so it is a separate chunk (about 765 kB, 196 kB gzip) that the flat page never downloads.
+
+The schedule is the canopy: one branch per weekday, one leaf per class meeting (`CanopyPanel.jsx`). Each leaf has a real HTML label that is pinned to its 3D position every frame, so the text stays selectable, focusable, and readable by screen readers. The class on now gets an accent ring and the next one a dashed ring, using the same rule as the flat schedule (`classifyDay`).
+
+Tests for the pure parts (`webgl`, `descent`, `treeLayout`) run with `npm test`. The scene itself is checked in a browser: Chromium with `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader` gives a software WebGL 2.
+
 ## Tasks and notes
 
 - Files: `Planner/Tasks.md` and `Planner/Notes.md` (formats described at the top of `src/lib/planner.js`).
