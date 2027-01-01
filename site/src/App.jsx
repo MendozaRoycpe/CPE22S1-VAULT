@@ -1,5 +1,5 @@
 // Root component: page flow (tree, schedule, notes), the side menu with the course library, and shared state.
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { COURSES, TERM_SHORT } from './config.js';
 import { useVault } from './hooks/useVault.js';
 import { useActiveSection } from './hooks/useActiveSection.js';
@@ -29,7 +29,7 @@ const storeHidden = hidden => { try { localStorage.setItem('vault-sidebar', hidd
 
 export default function App() {
   const vault = useVault();
-  const mode = useMemo(treeMode, []);
+  const [mode, setMode] = useState(treeMode);
   const [library, setLibrary] = useState(null); // null = closed, else { course, head, file }
   const [drawer, setDrawer] = useState(false);
   const [hidden, setHidden] = useState(readHidden);
@@ -99,7 +99,7 @@ export default function App() {
         <main className="main" id="site">
           <Topbar stuck={stuck} crumb={TITLES[active] || 'Home'} sidebarHidden={hidden} menuOpen={drawer} onMenu={toggleMenu} onLibrary={openLibrary} />
 
-          {mode === 'tree' ? <TreeSite vault={vault} tasks={tasks} notes={notes} token={token} onConnect={() => setDialog('sync')} /> : <Intro />}
+          {mode === 'tree' ? <TreeSite onFail={() => setMode('flat')} /> : <Intro />}
 
           <div className="content">
             {mode === 'flat' && <Schedule syncLabel={vault.label} syncWarn={vault.status === 'error'} />}

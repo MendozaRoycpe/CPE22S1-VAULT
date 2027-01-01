@@ -33,7 +33,7 @@ describe('canopyLayout', () => {
       expect(leaf.position.every(Number.isFinite)).toBe(true);
       expect(leaf.position[1]).toBeGreaterThanOrEqual(9);
       expect(leaf.position[1]).toBeLessThanOrEqual(15);
-      expect(Math.hypot(leaf.position[0], leaf.position[2])).toBeLessThanOrEqual(7);
+      expect(Math.hypot(leaf.position[0], leaf.position[2])).toBeLessThanOrEqual(9);
     }
   });
   it('gives the same result on every call', () => {

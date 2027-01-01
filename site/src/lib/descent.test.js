@@ -32,7 +32,7 @@ describe('sectionFade', () => {
 
 describe('cameraAt', () => {
   it('hits the canopy waypoint exactly', () => {
-    expect(cameraAt(0.3).pos).toEqual([0, 13, 9]);
+    expect(cameraAt(0.3).pos).toEqual([0, 20, 11]);
   });
   it('never climbs while descending from the canopy to the roots', () => {
     let last = Infinity;

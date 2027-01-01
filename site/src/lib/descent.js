@@ -27,8 +27,8 @@ export function sectionFade(id, p) {
 
 // Starting values, tuned by eye from screenshots.
 const WAYPOINTS = [
-  { p: 0, pos: [0, 16, 30], look: [0, 12, 0] },
-  { p: 0.3, pos: [0, 13, 9], look: [0, 12, 0] },
+  { p: 0, pos: [0, 22, 34], look: [0, 11, 0] },
+  { p: 0.3, pos: [0, 20, 11], look: [0, 10.5, 0] },
   { p: 0.62, pos: [0, 3, 7], look: [0, 4, 0] },
   { p: 1, pos: [0, -5, 9], look: [0, -6, 0] }
 ];

@@ -13,7 +13,7 @@ export function mulberry32(seed) {
 }
 
 const TRUNK_TOP = [0, 10, 0];
-const CANOPY_RADIUS = 6;
+const CANOPY_RADIUS = 8;
 
 // One branch per day that has classes; one leaf per class meeting, along the outer 60% of the branch.
 export function canopyLayout(schedule, colorOf) {
@@ -28,7 +28,7 @@ export function canopyLayout(schedule, colorOf) {
     const slots = schedule[day];
     const leaves = slots.map(([start, end, code, room], i) => {
       const t = 0.4 + 0.6 * ((i + 0.5) / slots.length);
-      const off = (i % 2 ? 1 : -1) * (0.5 + rand() * 0.2);
+      const off = (i % 2 ? 1 : -1) * (0.6 + rand() * 0.2);
       const y = TRUNK_TOP[1] + (yEnd - TRUNK_TOP[1]) * t - 0.5 - rand() * 0.4;
       return {
         id: `${day}-${start}-${code}`.replace(/\s+/g, ''),
