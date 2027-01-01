@@ -5,14 +5,16 @@ import { courseColor } from '../../lib/colors.js';
 import { canopyLayout } from '../../lib/treeLayout.js';
 import TreeCanvas from './TreeCanvas.jsx';
 import CanopyPanel from './CanopyPanel.jsx';
+import TrunkPanel from './TrunkPanel.jsx';
 import './tree.css';
 
 // Where the menu links land, as a share of the scroll distance.
 const ANCHORS = { schedule: 0.22, planner: 0.44, courses: 0.8 };
 
-export default function TreeSite({ onFail }) {
+export default function TreeSite({ tasks, notes, token, onConnect, onFail }) {
   const root = useRef(null);
   const title = useRef(null);
+  const hint = useRef(null);
   const progress = useRef(0);
   const subs = useRef(new Set());
   const layout = useMemo(() => ({ canopy: canopyLayout(SCHEDULE, courseColor) }), []);
@@ -40,6 +42,7 @@ export default function TreeSite({ onFail }) {
       title.current.style.opacity = String(f);
       title.current.style.transform = `translateY(${(1 - f) * -24}px)`;
     }
+    if (hint.current) hint.current.style.opacity = String(Math.max(0, 1 - p / 0.08));
     subs.current.forEach(fn => fn(handle, p));
   }, []);
 
@@ -54,7 +57,8 @@ export default function TreeSite({ onFail }) {
             <p>Scroll down through the tree: classes in the canopy, notes and tasks in the trunk, courses in the roots.</p>
           </div>
           <CanopyPanel canopy={layout.canopy} subscribe={subscribe} />
-          <div className="descent-hint" aria-hidden="true">Scroll ↓</div>
+          <TrunkPanel tasks={tasks} notes={notes} token={token} onConnect={onConnect} subscribe={subscribe} />
+          <div className="descent-hint" ref={hint} aria-hidden="true">Scroll ↓</div>
         </div>
       </div>
       {Object.entries(ANCHORS).map(([id, share]) => (

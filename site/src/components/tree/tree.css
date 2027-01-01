@@ -29,7 +29,17 @@
 .leaf-label.is-done { opacity: 0.55; }
 .leaf-label:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
+/* Trunk: a scrollable glass column on the right, so the trunk stays visible on the left. The page keeps scrolling once the column reaches its end. */
+.trunk-panel { position: absolute; top: 76px; bottom: 20px; right: 3vw; width: min(580px, 46vw); display: flex; flex-direction: column; gap: 10px; pointer-events: none; will-change: opacity; }
+.trunk-head { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; justify-content: space-between; color: #fff; }
+.trunk-head h2 { margin: 0 0 2px; font-size: clamp(20px, 2.6vw, 28px); }
+.trunk-head p { margin: 0; color: rgba(255, 255, 255, 0.65); font-size: 13px; }
+.trunk-panel .sync-message { margin: 0; font-size: 12.5px; }
+.trunk-scroll { flex: 1; min-height: 0; overflow-y: auto; display: grid; gap: 14px; align-content: start; padding: 2px 4px 2px 2px; overscroll-behavior: auto; scrollbar-width: thin; }
+.trunk-scroll:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.85); outline-offset: 2px; border-radius: 12px; }
+
 @media (max-width: 720px) {
+  .trunk-panel { left: 12px; right: 12px; width: auto; top: 70px; bottom: 12px; }
   .descent { --travel: 400vh; height: 500vh; }
   .leaf-label { padding: 3px 6px; font-size: 10.5px; border-radius: 8px; }
   .leaf-label strong { font-size: 10.5px; }

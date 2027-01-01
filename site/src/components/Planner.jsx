@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import { COURSES } from '../config.js';
 import { courseColor } from '../lib/colors.js';
-import { makeId, stamp, todayManila } from '../lib/planner.js';
+import { makeId, stamp, syncSummary, todayManila } from '../lib/planner.js';
 import Reveal from './Reveal.jsx';
 import { CloseIcon } from './Icons.jsx';
 
@@ -29,7 +29,7 @@ function dueInfo(due, done) {
   return { label: due, tone: '' };
 }
 
-function Tasks({ list }) {
+export function Tasks({ list }) {
   const { items, add, update, remove } = list;
   const [text, setText] = useState('');
   const [course, setCourse] = useState('');
@@ -89,7 +89,7 @@ function Tasks({ list }) {
   );
 }
 
-function Notes({ list }) {
+export function Notes({ list }) {
   const { items, add, update, remove } = list;
   const [text, setText] = useState('');
   const [course, setCourse] = useState('');
@@ -140,12 +140,10 @@ function Notes({ list }) {
   );
 }
 
-const STATE_LABEL = { ok: 'Synced', syncing: 'Syncing…', local: 'Local only', auth: 'Needs token', error: 'Sync issue', idle: 'Starting…' };
+export const STATE_LABEL = { ok: 'Synced', syncing: 'Syncing…', local: 'Local only', auth: 'Needs token', error: 'Sync issue', idle: 'Starting…' };
 
 export default function Planner({ tasks, notes, token, onConnect }) {
-  const worst = [tasks.status, notes.status].find(s => ['auth', 'error'].includes(s.state))
-    || [tasks.status, notes.status].find(s => s.state === 'syncing')
-    || (token ? tasks.status : { state: 'local', message: 'Saved in this browser only. Connect GitHub to sync.' });
+  const worst = syncSummary(tasks.status, notes.status, token);
 
   return (
     <section id="planner" aria-labelledby="planner-title">
